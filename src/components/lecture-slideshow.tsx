@@ -27,8 +27,8 @@ const slideshowContent = [
     caption: 'Embracing an eco-friendly lifestyle with reusable items.'
   },
   {
-    id: 'slide-4',
-    caption: 'A quiz to sharpen your recycling knowledge.'
+    id: 'picture-1',
+    caption: 'Sunlight filtering through a lush green forest.'
   },
   {
     id: 'slide-5',
