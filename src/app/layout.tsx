@@ -1,9 +1,8 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
-import { SidebarProvider } from '@/components/ui/sidebar';
-import AppSidebar from '@/components/sidebar';
 import AnimatedBackground from '@/components/animated-background';
+import AppHeader from '@/components/app-header';
 
 export const metadata: Metadata = {
   title: 'GameX Landing',
@@ -24,15 +23,11 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <AnimatedBackground />
-        <SidebarProvider>
-          <div className="flex">
-            <AppSidebar />
-            <main className="flex-1">
-              {children}
-              <Toaster />
-            </main>
-          </div>
-        </SidebarProvider>
+        <AppHeader />
+        <main className="relative z-10">
+          {children}
+          <Toaster />
+        </main>
       </body>
     </html>
   );
