@@ -1,10 +1,8 @@
 'use client'
 
 import * as React from 'react'
-import Image from 'next/image'
 import Autoplay from 'embla-carousel-autoplay'
 
-import { Card, CardContent } from '@/components/ui/card'
 import {
   Carousel,
   CarouselContent,
@@ -12,39 +10,33 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel'
-import { PlaceHolderImages } from '@/lib/placeholder-images'
-import { Globe, BookOpen, Pencil } from 'lucide-react'
+import { Globe, BookOpen, Pencil, Wind, Mountain, Sun } from 'lucide-react'
 
 const slideshowContent = [
   {
-    id: 'slide-1',
-    title: 'The Water Cycle',
-    type: 'Lecture',
+    id: 'quote-1',
+    quote: '“Look deep into nature, and then you will understand everything better.” - Albert Einstein',
     icon: Globe,
   },
   {
-    id: 'slide-2',
-    title: 'Renewable Energy',
-    type: 'Lecture',
+    id: 'quote-2',
+    quote: '“The Earth has music for those who listen.” - William Shakespeare',
+    icon: Wind,
+  },
+  {
+    id: 'quote-3',
+    quote: '“The mountains are calling and I must go.” - John Muir',
+    icon: Mountain,
+  },
+  {
+    id: 'quote-4',
+    quote: '“In every walk with nature, one receives far more than he seeks.” - John Muir',
     icon: BookOpen,
   },
   {
-    id: 'slide-3',
-    title: 'Reduce Plastic Use',
-    type: 'Daily Challenge',
-    icon: Pencil,
-  },
-  {
-    id: 'slide-4',
-    title: 'Recycling 101',
-    type: 'Quiz',
-    icon: Globe,
-  },
-  {
-    id: 'slide-5',
-    title: 'Protecting Biodiversity',
-    type: 'Lecture',
-    icon: BookOpen,
+    id: 'quote-5',
+    quote: '“Keep your face always toward the sunshine—and shadows will fall behind you.” - Walt Whitman',
+    icon: Sun,
   },
 ]
 
@@ -52,11 +44,6 @@ export default function LectureSlideshow() {
   const plugin = React.useRef(
     Autoplay({ delay: 4000, stopOnInteraction: true })
   )
-
-  const slides = slideshowContent.map(item => {
-    const imageData = PlaceHolderImages.find(p => p.id === item.id)
-    return { ...item, ...imageData }
-  })
 
   return (
     <section>
@@ -71,24 +58,16 @@ export default function LectureSlideshow() {
         }}
       >
         <CarouselContent>
-          {slides.map((slide, index) => (
+          {slideshowContent.map((slide, index) => (
             <CarouselItem key={index}>
-              <div className="relative w-full h-[300px] md:h-[400px] lg:h-[500px] rounded-lg overflow-hidden">
-                {slide.imageUrl && (
-                  <Image
-                    src={slide.imageUrl}
-                    alt={slide.description || slide.title}
-                    fill
-                    className="object-cover brightness-75"
-                    data-ai-hint={slide.imageHint}
-                  />
-                )}
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4 md:p-6 bg-gradient-to-t from-black/60 to-transparent">
-                  <div className="flex items-center gap-2 mb-2">
-                    {slide.icon && <slide.icon className="w-6 h-6 text-accent animate-pulse" />}
-                    <span className="text-sm font-semibold uppercase tracking-wider text-accent animate-fade-in animate-slide-in-from-bottom [animation-delay:0.2s]">{slide.type}</span>
+              <div className="relative w-full h-[300px] md:h-[400px] lg:h-[500px] rounded-lg overflow-hidden bg-primary/10">
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4 md:p-6">
+                  <div className="flex items-center gap-2 mb-4">
+                    {slide.icon && <slide.icon className="w-8 h-8 text-accent animate-pulse" />}
                   </div>
-                  <h3 className="text-3xl md:text-5xl font-bold text-white drop-shadow-lg animate-fade-in animate-slide-in-from-bottom [animation-delay:0.4s]">{slide.title}</h3>
+                  <blockquote className="text-2xl md:text-4xl font-semibold text-white max-w-3xl mx-auto drop-shadow-lg animate-fade-in animate-slide-in-from-bottom [animation-delay:0.4s]">
+                    {slide.quote}
+                  </blockquote>
                 </div>
               </div>
             </CarouselItem>
