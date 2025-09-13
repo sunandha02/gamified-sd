@@ -1,3 +1,94 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "splash",
+      "description": "A vibrant, lush green forest with sunlight filtering through the canopy.",
+      "imageUrl": "https://picsum.photos/seed/splash1/1920/1080",
+      "imageHint": "forest nature"
+    },
+    {
+      "id": "slide-1",
+      "description": "An animated graphic showing the water cycle.",
+      "imageUrl": "https://picsum.photos/seed/slide1/800/600",
+      "imageHint": "water cycle"
+    },
+    {
+      "id": "slide-2",
+      "description": "A colorful illustration of different types of renewable energy sources.",
+      "imageUrl": "https://picsum.photos/seed/slide2/800/600",
+      "imageHint": "renewable energy"
+    },
+    {
+      "id": "slide-3",
+      "description": "A daily challenge to reduce plastic use, with images of reusable bags and bottles.",
+      "imageUrl": "https://picsum.photos/seed/slide3/800/600",
+      "imageHint": "eco friendly"
+    },
+    {
+      "id": "slide-4",
+      "description": "An engaging quiz about identifying recyclable materials.",
+      "imageUrl": "https://picsum.photos/seed/slide4/800/600",
+      "imageHint": "recycling quiz"
+    },
+    {
+      "id": "slide-5",
+      "description": "A lecture on the importance of biodiversity with cute animal illustrations.",
+      "imageUrl": "https://picsum.photos/seed/slide5/800/600",
+      "imageHint": "animal biodiversity"
+    },
+    {
+      "id": "game-1",
+      "description": "Logo for a game called 'Recycle Rush'.",
+      "imageUrl": "https://picsum.photos/seed/game1/400/400",
+      "imageHint": "recycling game"
+    },
+    {
+      "id": "game-2",
+      "description": "Logo for a game called 'Forest Guardian'.",
+      "imageUrl": "https://picsum.photos/seed/game2/400/400",
+      "imageHint": "forest tree"
+    },
+    {
+      "id": "game-3",
+      "description": "Logo for a game called 'Ocean Cleanup'.",
+      "imageUrl": "https://picsum.photos/seed/game3/400/400",
+      "imageHint": "ocean cleanup"
+    },
+    {
+      "id": "game-4",
+      "description": "Logo for a game called 'Carbon Crushers'.",
+      "imageUrl": "https://picsum.photos/seed/game4/400/400",
+      "imageHint": "carbon footprint"
+    },
+    {
+      "id": "game-5",
+      "description": "Logo for a game called 'Eco-Builder'.",
+      "imageUrl": "https://picsum.photos/seed/game5/400/400",
+      "imageHint": "green city"
+    },
+    {
+      "id": "picture-1",
+      "description": "A cute animated picture of a smiling earth.",
+      "imageUrl": "https://picsum.photos/seed/picture1/600/400",
+      "imageHint": "smiling earth"
+    },
+    {
+      "id": "picture-2",
+      "description": "A cute animated picture of a family of cartoon animals planting a tree.",
+      "imageUrl": "https://picsum.photos/seed/picture2/600/400",
+      "imageHint": "planting tree"
+    },
+    {
+      "id": "picture-3",
+      "description": "A simple cartoon of a bee pollinating a flower.",
+      "imageUrl": "https://picsum.photos/seed/picture3/600/400",
+      "imageHint": "bee flower"
+    },
+    {
+      "id": "picture-4",
+      "description": "A cartoon otter floating in clean water.",
+      "imageUrl": "https://picsum.photos/seed/picture4/600/400",
+      "imageHint": "cute otter"
+    }
+  ]
 }

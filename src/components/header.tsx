@@ -1,0 +1,14 @@
+import { GamifiedIcon } from './gamified-icon';
+
+export default function Header() {
+  return (
+    <header className="p-4 md:p-6 border-b border-black/10">
+      <div className="container mx-auto flex items-center gap-4">
+        <GamifiedIcon />
+        <h1 className="text-3xl md:text-4xl font-bold font-headline text-primary-foreground drop-shadow-sm" style={{color: 'hsl(var(--primary-foreground))'}}>
+          GameX
+        </h1>
+      </div>
+    </header>
+  );
+}
