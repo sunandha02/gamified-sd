@@ -19,7 +19,7 @@ export default function GameSection() {
 
   return (
     <section>
-      <h2 className="text-2xl md:text-3xl font-bold font-headline mb-6">Test Your Skills</h2>
+      <h2 className="text-2xl md:text-3xl font-bold font-headline mb-6 text-center">Test Your Skills</h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
         {games.map((game) => (
           <Link href="/login" key={game.id} className="group block">
