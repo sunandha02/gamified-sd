@@ -1,89 +1,149 @@
-"use client";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-import { useEffect, useState } from 'react';
+@layer base {
+  :root {
+    --background: 180 50% 95%;
+    --foreground: 180 20% 15%;
+    --card: 180 50% 95%;
+    --card-foreground: 180 20% 15%;
+    --popover: 180 50% 95%;
+    --popover-foreground: 180 20% 15%;
+    --primary: 175 60% 45%;
+    --primary-foreground: 180 50% 95%;
+    --secondary: 180 20% 90%;
+    --secondary-foreground: 180 20% 25%;
+    --muted: 180 20% 90%;
+    --muted-foreground: 180 20% 45%;
+    --accent: 170 80% 60%;
+    --accent-foreground: 180 20% 15%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 180 20% 85%;
+    --input: 180 20% 85%;
+    --ring: 175 60% 45%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 180 20% 10%;
+    --foreground: 180 20% 95%;
+    --card: 180 20% 10%;
+    --card-foreground: 180 20% 95%;
+    --popover: 180 20% 10%;
+    --popover-foreground: 180 20% 95%;
+    --primary: 175 60% 45%;
+    --primary-foreground: 180 50% 95%;
+    --secondary: 180 20% 15%;
+    --secondary-foreground: 180 20% 85%;
+    --muted: 180 20% 15%;
+    --muted-foreground: 180 20% 55%;
+    --accent: 170 80% 60%;
+    --accent-foreground: 180 20% 15%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 180 20% 25%;
+    --input: 180 20% 25%;
+    --ring: 175 60% 45%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
 
-const Tree = () => (
-  <svg className="absolute top-0 right-0 h-full w-auto nature-scene-tree" viewBox="0 0 400 600" preserveAspectRatio="xMaxYMid slice">
-    <g transform="translate(150 0)">
-      {/* Trunk */}
-      <path d="M200,600 v-200 c-20,-20 -40,-40 -80,-60" stroke="#8B5A2B" strokeWidth="20" fill="none" />
-      {/* Branches */}
-      <path d="M120,340 q40,-60 100,-80" stroke="#8B5A2B" strokeWidth="15" fill="none" id="branch1" />
-      <path d="M165,260 q-50,-30 -80,-80" stroke="#8B5A2B" strokeWidth="12" fill="none" id="branch2" />
-      <path d="M95,180 q30,-50 80,-60" stroke="#8B5A2B" strokeWidth="10" fill="none" id="branch3" />
-    </g>
-  </svg>
-);
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
 
-const Leaf = ({ style, ...props }: { style: React.CSSProperties }) => (
-  <svg width="20" height="20" viewBox="0 0 100 100" className="absolute nature-scene-leaf" style={style} {...props}>
-    <path d="M50 0 C20 20, 20 80, 50 100 C80 80, 80 20, 50 0 Z" fill="#60A561" transform="rotate(30 50 50)" />
-  </svg>
-);
+@keyframes gradient-animation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
 
-const Flower = ({ style, ...props }: { style: React.CSSProperties }) => (
-  <svg width="25" height="25" viewBox="0 0 100 100" className="absolute nature-scene-flower" style={style} {...props}>
-    {[0, 72, 144, 216, 288].map(angle => (
-      <ellipse key={angle} cx="50" cy="50" rx="20" ry="45" fill="#F4C2D7" transform={`rotate(${angle} 50 50)`} />
-    ))}
-    <circle cx="50" cy="50" r="15" fill="#FFDB58" />
-  </svg>
-);
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(10deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
 
-const Bird = ({ className, style }: { className: string; style: React.CSSProperties }) => (
-  <svg width="40" height="30" viewBox="0 0 100 75" className={`nature-scene-bird ${className}`} style={style}>
-    <path d="M0,25 Q25,0 50,25 T100,25" stroke="#87CEEB" strokeWidth="8" fill="none" />
-    <path d="M25,25 Q50,50 75,25" stroke="#87CEEB" strokeWidth="8" fill="none" />
-  </svg>
-);
+@keyframes sway {
+  0% { transform: rotate(5deg); }
+  100% { transform: rotate(-5deg); }
+}
 
-export default function NatureScene() {
-    const [isMounted, setIsMounted] = useState(false);
-    useEffect(() => {
-        setIsMounted(true);
-    }, []);
+@keyframes rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100vh) scale(0.5);
+    opacity: 0;
+  }
+}
 
-    if (!isMounted) return null;
+@media (prefers-reduced-motion: reduce) {
+  .sway-animation, .float-animation, .rising-particle {
+    animation: none;
+  }
+}
 
-  // Branch positions (approximate from SVG)
-  const branches = [
-    { x: '75%', y: '45%' }, // branch1 end
-    { x: '60%', y: '30%' }, // branch2 end
-    { x: '70%', y: '20%' }, // branch3 end
-  ];
+.decorative-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+}
 
-  return (
-    <div className="nature-scene-container nature-scene-animation">
-      <Tree />
+.sway-animation {
+  animation: sway cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+  transform-origin: top center;
+}
 
-      {/* Falling Leaves */}
-      {Array.from({ length: 15 }).map((_, i) => (
-        <Leaf key={`leaf-${i}`} style={{
-          left: `${Math.random() * 40 + 55}%`,
-          top: `${Math.random() * 40}%`,
-          animationDuration: `${Math.random() * 5 + 7}s`,
-          animationDelay: `${Math.random() * 5 + 2}s`, // Start after tree slides in
-        }}/>
-      ))}
+.float-animation {
+  position: absolute;
+  animation: float ease-in-out infinite;
+  filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.1));
+}
 
-      {/* Blossoming Flowers */}
-      {branches.flatMap((branch, bIndex) => 
-        Array.from({ length: 3 }).map((_, fIndex) => {
-            const offsetX = (Math.random() - 0.5) * 10;
-            const offsetY = (Math.random() - 0.5) * 10;
-            return (
-                <Flower key={`flower-${bIndex}-${fIndex}`} style={{
-                    left: `calc(${branch.x} + ${offsetX}%)`,
-                    top: `calc(${branch.y} + ${offsetY}%)`,
-                    animationDelay: `${Math.random() * 2 + 3}s`, // Start after leaves start falling
-                }} />
-            )
-        })
-      )}
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  animation: float 20s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2), 0 0 40px rgba(255, 255, 255, 0.1);
+}
 
-      {/* Flying Birds */}
-      <Bird className="bird-1" style={{ animationDuration: '10s', animationDelay: '2.5s' }} />
-      <Bird className="bird-2" style={{ animationDuration: '12s', animationDelay: '4s' }} />
-    </div>
-  );
+.shape1 { width: 100px; height: 100px; top: 10%; left: 10%; animation-delay: 0s; }
+.shape2 { width: 150px; height: 150px; top: 20%; right: 15%; animation-delay: 4s; }
+.shape3 { width: 80px; height: 80px; bottom: 15%; left: 20%; animation-delay: 8s; }
+.shape4 { width: 120px; height: 120px; bottom: 25%; right: 25%; animation-delay: 12s; }
+
+.rising-particle {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 224, 0.5);
+  box-shadow: 0 0 8px rgba(255, 255, 224, 0.8), 0 0 12px rgba(255, 255, 224, 0.5);
+  animation-name: rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  filter: blur(1px);
 }
