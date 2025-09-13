@@ -17,7 +17,7 @@ export default function EnvironmentalPictures() {
   return (
     <section>
       <h2 className="text-2xl md:text-3xl font-bold font-headline mb-6 text-center">Image Gallery</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
         {pictures.map((pic) => (
           pic.imageUrl && pic.description && pic.imageHint && (
             <KenBurnsImage
