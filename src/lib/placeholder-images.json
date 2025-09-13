@@ -68,27 +68,27 @@
     },
     {
       "id": "picture-1",
-      "description": "A cute animated picture of a smiling earth.",
-      "imageUrl": "https://picsum.photos/seed/picture1/600/400",
-      "imageHint": "smiling earth"
+      "description": "A beautiful lush green forest with sunlight filtering through the trees.",
+      "imageUrl": "https://picsum.photos/seed/nature1/600/400",
+      "imageHint": "forest trees"
     },
     {
       "id": "picture-2",
-      "description": "A cute animated picture of a family of cartoon animals planting a tree.",
-      "imageUrl": "https://picsum.photos/seed/picture2/600/400",
-      "imageHint": "planting tree"
+      "description": "A majestic mountain range with a clear blue lake in the foreground.",
+      "imageUrl": "https://picsum.photos/seed/nature2/600/400",
+      "imageHint": "mountain lake"
     },
     {
       "id": "picture-3",
-      "description": "A simple cartoon of a bee pollinating a flower.",
-      "imageUrl": "https://picsum.photos/seed/picture3/600/400",
-      "imageHint": "bee flower"
+      "description": "A single, tall tree standing in a field during a golden sunset.",
+      "imageUrl": "https://picsum.photos/seed/nature3/600/400",
+      "imageHint": "sunset tree"
     },
     {
       "id": "picture-4",
-      "description": "A cartoon otter floating in clean water.",
-      "imageUrl": "https://picsum.photos/seed/picture4/600/400",
-      "imageHint": "cute otter"
+      "description": "A close-up of a waterfall in a tropical jungle.",
+      "imageUrl": "https://picsum.photos/seed/nature4/600/400",
+      "imageHint": "jungle waterfall"
     }
   ]
 }
