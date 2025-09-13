@@ -30,13 +30,14 @@ const UserDetailsSchema = z.object({
   password: z.string().min(8, "Password must be at least 8 characters"),
 });
 
-export async function submitUserDetails(data: z.infer<typeof UserDetailsSchema>) {
+export async function submitUserDetails(data: z.infer<typeof UserDetailsSchema>): Promise<{ success: boolean, message: string, otp?: string }> {
   // In a real app, you would save user details to a DB and send an email with OTP
   console.log("User details submitted:", data);
   const otp = Math.floor(100000 + Math.random() * 900000).toString();
   otpStore[data.email] = otp;
   console.log(`OTP for ${data.email}: ${otp}`); // Simulate sending OTP
-  return { success: true, message: "OTP sent to your email." };
+  // For development, we return the OTP to be displayed on the UI
+  return { success: true, message: "OTP sent to your email.", otp };
 }
 
 // Step 2: OTP Verification

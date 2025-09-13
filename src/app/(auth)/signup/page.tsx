@@ -13,6 +13,8 @@ import { ArrowLeft, Loader2 } from 'lucide-react';
 import { submitUserDetails, verifyOtp, submitAddress } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Terminal } from 'lucide-react';
 
 const userDetailsSchema = z.object({
   firstName: z.string().min(2, "First name must be at least 2 characters"),
@@ -38,6 +40,7 @@ export default function SignupPage() {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState<Partial<UserDetailsForm & OtpForm & AddressForm>>({});
   const [isLoading, setIsLoading] = useState(false);
+  const [devOtp, setDevOtp] = useState<string | null>(null);
   const { toast } = useToast();
   const router = useRouter();
 
@@ -63,6 +66,9 @@ export default function SignupPage() {
     setIsLoading(false);
     if (result.success) {
       toast({ title: 'Success', description: result.message });
+      if (result.otp) {
+        setDevOtp(result.otp);
+      }
       setStep(2);
     } else {
       toast({ title: 'Error', description: result.message, variant: 'destructive' });
@@ -151,6 +157,15 @@ export default function SignupPage() {
               <Form {...otpForm}>
                 <form onSubmit={otpForm.handleSubmit(onStep2Submit)} className="space-y-4">
                   <p className="text-sm text-center text-muted-foreground">An OTP has been sent to {formData.email}.</p>
+                  {devOtp && (
+                    <Alert>
+                      <Terminal className="h-4 w-4" />
+                      <AlertTitle>DEV MODE</AlertTitle>
+                      <AlertDescription>
+                        Your OTP is: <span className="font-bold">{devOtp}</span>
+                      </AlertDescription>
+                    </Alert>
+                  )}
                   <FormField control={otpForm.control} name="otp" render={({ field }) => (
                     <FormItem>
                       <FormLabel className="text-muted-foreground">One-Time Password (OTP)</FormLabel>
