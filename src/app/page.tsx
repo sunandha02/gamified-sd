@@ -3,6 +3,9 @@ import { useState, useEffect } from 'react';
 import SplashScreen from '@/components/splash-screen';
 import MainContent from '@/components/main-content';
 import { cn } from '@/lib/utils';
+import AppHeader from '@/components/app-header';
+import Sidebar from '@/components/sidebar';
+import AnimatedBackground from '@/components/animated-background';
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
@@ -17,14 +20,23 @@ export default function Home() {
 
   return (
     <div>
-      <MainContent />
-      <div
-        className={cn(
-          "fixed inset-0 z-[100] transition-opacity duration-1000",
-          loading ? "opacity-100" : "opacity-0 pointer-events-none"
-        )}
-      >
-        <SplashScreen />
+      <AnimatedBackground />
+      <div className="flex">
+        <Sidebar />
+        <div className="flex-1 flex flex-col">
+          <AppHeader />
+          <main className="relative z-10">
+            <MainContent />
+            <div
+              className={cn(
+                "fixed inset-0 z-[100] transition-opacity duration-1000",
+                loading ? "opacity-100" : "opacity-0 pointer-events-none"
+              )}
+            >
+              <SplashScreen />
+            </div>
+          </main>
+        </div>
       </div>
     </div>
   );
