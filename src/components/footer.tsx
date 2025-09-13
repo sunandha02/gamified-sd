@@ -16,7 +16,7 @@ export default function Footer() {
   return (
     <footer className="bg-transparent border-t mt-12 py-8">
       <div className="container mx-auto px-4 md:px-6">
-        <h3 className="text-center text-lg font-headline mb-6">Contact Us</h3>
+        <h3 className="text-center text-lg font-headline mb-6">About Us</h3>
         <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 text-sm text-muted-foreground">
           <Link href={contactInfo.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors">
             <Linkedin className="w-5 h-5" />
