@@ -81,22 +81,31 @@
   100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
 }
 
-@keyframes swing {
-  0% {
-    transform: rotate(6deg);
-  }
-  100% {
-    transform: rotate(-6deg);
-  }
+@keyframes sway {
+  0% { transform: rotate(4deg); }
+  100% { transform: rotate(-4deg); }
+}
+
+@keyframes fly-across {
+  0% { transform: translateX(-100%) translateY(10%) rotate(-10deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(100vw) translateY(-20%) rotate(15deg); opacity: 0; }
+}
+
+@keyframes bloom {
+  0% { filter: drop-shadow(0 0 2px hsl(var(--accent) / 0.5)) drop-shadow(0 0 10px hsl(var(--accent) / 0.3)); }
+  50% { filter: drop-shadow(0 0 5px hsl(var(--accent) / 0.7)) drop-shadow(0 0 15px hsl(var(--accent) / 0.5)); }
+  100% { filter: drop-shadow(0 0 2px hsl(var(--accent) / 0.5)) drop-shadow(0 0 10px hsl(var(--accent) / 0.3)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .swing-animation {
+  .sway-animation, .fly-animation, .bloom-animation {
     animation: none;
   }
 }
 
-.silhouette-container {
+.decorative-container {
   position: absolute;
   top: 0;
   left: 0;
@@ -116,9 +125,18 @@
   transition: transform 0.2s ease-out;
 }
 
-.swing-animation {
-  animation: swing 10s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+.sway-animation {
+  animation: sway 8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
   transform-origin: top center;
+}
+
+.fly-animation {
+  position: absolute;
+  animation: fly-across linear infinite;
+}
+
+.bloom-animation {
+  animation: bloom 5s ease-in-out infinite;
 }
 
 
