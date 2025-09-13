@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const NatureImage = ({ isAnimated = false }: { isAnimated?: boolean }) => {
-    const natureImage = PlaceHolderImages.find(p => p.id === 'picture-1');
+    const natureImage = PlaceHolderImages.find(p => p.id === 'picture-2');
     const [animationClass, setAnimationClass] = useState('');
 
     useEffect(() => {

@@ -31,8 +31,8 @@ export default function AdminLoginPage() {
                 <NatureScene />
             </div>
 
-            <div className="grid md:grid-cols-2 gap-0 max-w-6xl w-full mx-auto rounded-xl shadow-2xl overflow-hidden border border-white/20">
-                <div className="hidden md:block relative">
+            <div className="grid md:grid-cols-2 gap-0 max-w-4xl w-full mx-auto rounded-xl shadow-2xl overflow-hidden border border-white/20">
+                <div className="hidden md:block relative h-full">
                     <NatureScene isAnimated={true} />
                     <div className="absolute inset-0 bg-black/20"></div>
                 </div>
