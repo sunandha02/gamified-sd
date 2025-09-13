@@ -36,7 +36,7 @@ export default function ContactForm() {
   }
 
   return (
-    <section className="py-12 bg-white/10 backdrop-blur-lg border border-white/20 rounded-lg shadow-2xl">
+    <section className="py-12 bg-card/50 backdrop-blur-lg border border-white/20 rounded-lg shadow-2xl">
       <div className="container mx-auto px-4">
         <h2 className="text-3xl font-bold text-center mb-8 text-white">Contact Us</h2>
         <div className="max-w-2xl mx-auto">
