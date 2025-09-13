@@ -17,21 +17,6 @@ export default function MainContent() {
         <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8 md:gap-12">
           {/* Left Column */}
           <aside className="lg:col-span-1 xl:col-span-1 space-y-8">
-            {/* Login/Register */}
-            <Card className="shadow-md border">
-              <CardHeader>
-                <CardTitle className="font-headline text-xl">Join Us</CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-col space-y-3">
-                <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90">
-                  <Link href="/login">Login</Link>
-                </Button>
-                <Button variant="outline" asChild>
-                  <Link href="/login">Register</Link>
-                </Button>
-              </CardContent>
-            </Card>
-
             {/* Slideshow */}
             <LectureSlideshow />
             
