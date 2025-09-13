@@ -12,10 +12,10 @@ export default function MainContent() {
         <HeroSection />
         <div className="container mx-auto px-4 md:px-6 py-8 mt-8">
           <div className="space-y-12">
+            <LectureSlideshow />
             <GameSection />
             <EnvironmentalPictures />
             <ContactForm />
-            <LectureSlideshow />
           </div>
         </div>
       </div>
