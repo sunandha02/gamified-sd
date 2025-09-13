@@ -3,7 +3,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, User, Shield, GraduationCap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, User, Shield, GraduationCap, UserPlus } from 'lucide-react';
 
 export default function LoginPage() {
 
@@ -31,6 +31,14 @@ export default function LoginPage() {
                     <Shield className="mr-2 h-5 w-5" /> Login as Admin
                 </Link>
               </Button>
+              <div className="text-center mt-2">
+                <p className="text-sm text-muted-foreground">
+                  Don't have an account?{' '}
+                  <Link href="/signup" className="font-semibold text-primary hover:underline">
+                    Sign Up
+                  </Link>
+                </p>
+              </div>
                <Button asChild variant="ghost" className="mt-4 text-foreground">
                 <Link href="/">
                   <ArrowLeft className="mr-2 h-4 w-4" />

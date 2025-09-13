@@ -21,7 +21,7 @@ export default function AppHeader() {
       </div>
       <div className="flex items-center gap-2">
         <Button asChild size="sm" variant="secondary">
-          <Link href="/login">
+          <Link href="/signup">
             Sign Up <UserPlus className="ml-2 h-4 w-4" />
           </Link>
         </Button>
