@@ -1,28 +1,14 @@
 "use client";
 
-import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 
 const Silhouettes = () => {
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
-
   return (
     <div className="absolute inset-x-0 top-0 h-48 w-full overflow-hidden pointer-events-none z-10">
       {/* Far layer - static blur */}
       <div
-        className="absolute inset-0 transition-transform duration-300 ease-out"
-        style={{ transform: `translateY(${scrollY * 0.1}px)`, filter: 'blur(3px)' }}
+        className="absolute inset-0"
+        style={{ filter: 'blur(3px)' }}
       >
         <svg
           className="absolute top-0 left-0 w-full h-auto text-teal-800/20"
@@ -33,10 +19,9 @@ const Silhouettes = () => {
         </svg>
       </div>
 
-      {/* Mid layer - moves slightly on scroll */}
+      {/* Mid layer */}
       <div
-        className="absolute inset-0 transition-transform duration-300 ease-out"
-        style={{ transform: `translateY(${scrollY * 0.25}px)` }}
+        className="absolute inset-0"
       >
         <svg
           className="absolute top-0 right-0 w-1/2 h-auto text-teal-700/40"
@@ -54,8 +39,8 @@ const Silhouettes = () => {
         </svg>
       </div>
 
-      {/* Nearest layer - sways slowly */}
-      <div className={cn("absolute inset-0 swing-animation")}>
+      {/* Nearest layer */}
+      <div className={cn("absolute inset-0")}>
         <svg
           className="absolute -top-4 right-[-5%] w-2/5 h-auto text-sea-green-600/80"
           viewBox="0 0 200 150"

@@ -105,22 +105,13 @@
   50% { border-color: hsl(var(--primary)); }
 }
 
-@keyframes swing {
-  0% {
-    transform: rotate(6deg);
-  }
-  100% {
-    transform: rotate(-6deg);
-  }
-}
-
 @keyframes drift {
   from { transform: translateX(-150%); }
   to { transform: translateX(150%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .swing-animation, .float-animation, .rising-particle, .animate-drift {
+  .float-animation, .rising-particle, .animate-drift {
     animation: none;
   }
 }
@@ -128,11 +119,6 @@
 .float-animation {
   animation: float ease-in-out infinite;
   filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.1));
-}
-
-.swing-animation {
-  transform-origin: top center;
-  animation: swing cubic-bezier(0.45, 0.05, 0.55, 0.95) 8s infinite alternate;
 }
 
 .rising-particle {
