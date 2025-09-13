@@ -21,6 +21,12 @@ export default function Sidebar() {
   const { isSidebarOpen, toggleSidebar } = useSidebar();
   const pathname = usePathname();
 
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (window.innerWidth < 768) {
+      toggleSidebar();
+    }
+  };
+
   return (
     <>
       <aside
@@ -31,25 +37,28 @@ export default function Sidebar() {
         )}
       >
         <div className="flex items-center justify-between p-4 border-b">
-          <div className={cn('flex items-center gap-2 transition-opacity', !isSidebarOpen && 'opacity-0')}>
+          <Link href="/" className={cn('flex items-center gap-2 transition-opacity', !isSidebarOpen && 'opacity-0')}>
             <GamifiedIcon />
             <span className="font-bold text-lg">GameX</span>
-          </div>
+          </Link>
           <Button variant="ghost" size="icon" onClick={toggleSidebar}>
             {isSidebarOpen ? <X /> : <Menu />}
           </Button>
         </div>
         <nav className="flex flex-col p-4 space-y-2">
           {menuItems.map((item) => (
-            <Link href={item.href} key={item.label} onClick={() => isSidebarOpen && window.innerWidth < 768 && toggleSidebar()}>
-              <Button
+             <Button
+                key={item.label}
                 variant={pathname === item.href ? 'secondary' : 'ghost'}
                 className={cn('w-full justify-start', !isSidebarOpen && 'justify-center')}
+                onClick={!isSidebarOpen ? toggleSidebar : undefined}
+                asChild
               >
+              <Link href={item.href} onClick={handleLinkClick}>
                 <item.icon className={cn('h-5 w-5', isSidebarOpen && 'mr-4')} />
                 <span className={cn(isSidebarOpen ? 'inline' : 'hidden')}>{item.label}</span>
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           ))}
         </nav>
       </aside>
