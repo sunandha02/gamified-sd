@@ -1,10 +1,10 @@
-import HangingVines from "./hanging-vines";
+import Silhouettes from "./silhouettes";
 import TypingAnimation from "./typing-animation";
 
 export default function HeroSection() {
     return (
         <section className="relative flex items-center justify-center min-h-[40vh] py-16 md:py-24 p-4 md:p-8">
-            <HangingVines />
+            <Silhouettes />
             <div className="flex flex-col items-center text-center max-w-4xl mx-auto w-full z-20">
                 <TypingAnimation
                     texts={[
