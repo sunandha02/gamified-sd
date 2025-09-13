@@ -7,7 +7,7 @@ import { ArrowRight } from 'lucide-react';
 
 export default function AppHeader() {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-4 bg-white/10 backdrop-blur-lg border-b border-white/20">
+    <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-4 bg-white/20 border-b border-white/20">
       <Link href="/" className="flex items-center gap-2">
         <GamifiedIcon />
         <span className="font-bold text-lg text-white">GameX</span>
