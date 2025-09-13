@@ -81,30 +81,19 @@
   100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
 }
 
-@keyframes fall {
+@keyframes sway {
   0% {
-    transform: translateY(-10vh) rotateZ(0deg);
-    opacity: 1;
+    transform: rotate(2deg);
+  }
+  50% {
+    transform: rotate(-2deg);
   }
   100% {
-    transform: translateY(100vh) rotateZ(360deg);
-    opacity: 0;
+    transform: rotate(2deg);
   }
 }
 
-.leaf {
-  position: absolute;
-  top: -50px;
-  width: 20px;
-  height: 20px;
-  background-color: #8BC34A;
-  border-radius: 0 70%;
-  animation-name: fall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-
-.leaf-container {
+.hanging-vines-container {
   position: absolute;
   top: 0;
   left: 0;
@@ -114,6 +103,54 @@
   pointer-events: none;
   z-index: 10;
 }
+
+.vine {
+  position: absolute;
+  top: -20px;
+  height: 120%;
+  width: 2px;
+  background-color: #6B4F2E; /* Brown color for vine */
+  transform-origin: top center;
+  animation: sway 10s ease-in-out infinite;
+}
+
+.leaf {
+  position: absolute;
+  width: 20px;
+  height: 25px;
+  background-color: #8BC34A; /* Green leaf color */
+  border-radius: 50% 0;
+  transform-origin: bottom left;
+  animation: sway 5s ease-in-out infinite;
+}
+
+.flower {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background-color: #FFC107; /* Yellow flower */
+  border-radius: 50%;
+  animation: sway 7s ease-in-out infinite;
+}
+
+.flower::before,
+.flower::after {
+  content: '';
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background-color: #FF9800; /* Orange petal */
+  border-radius: 50%;
+}
+
+.flower::before {
+  transform: translateX(5px) rotate(45deg);
+}
+
+.flower::after {
+  transform: translateX(-5px) rotate(-45deg);
+}
+
 
 .shape {
   position: absolute;
