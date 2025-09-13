@@ -25,11 +25,6 @@ export default function AppHeader() {
             Login <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
         </Button>
-        <Button asChild size="sm" variant="secondary">
-          <Link href="/login">
-            Register
-          </Link>
-        </Button>
         <Button asChild size="sm" variant="outline">
           <Link href="/login">
             Sign Up
