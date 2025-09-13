@@ -1,10 +1,8 @@
-import HangingMobile from "./hanging-mobile";
 import RisingParticles from "./rising-particles";
 
 export default function HeroSection() {
     return (
         <section className="relative flex items-center justify-center min-h-[40vh] py-16 md:py-24 p-4 md:p-8 overflow-hidden">
-            <HangingMobile />
             <RisingParticles />
             <div className="flex flex-col items-center text-center max-w-4xl mx-auto w-full z-20">
                 <h1 className="text-4xl md:text-6xl font-bold text-gray-800">

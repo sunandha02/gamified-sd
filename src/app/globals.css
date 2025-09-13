@@ -79,11 +79,6 @@
   100% { transform: translateY(0px) rotate(0deg); }
 }
 
-@keyframes sway {
-  0% { transform: rotate(5deg); }
-  100% { transform: rotate(-5deg); }
-}
-
 @keyframes rise {
   0% {
     transform: translateY(0) scale(1);
@@ -96,25 +91,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sway-animation, .float-animation, .rising-particle {
+  .rising-particle {
     animation: none;
   }
-}
-
-.decorative-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 10;
-}
-
-.sway-animation {
-  animation: sway cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
-  transform-origin: top center;
 }
 
 .float-animation {
