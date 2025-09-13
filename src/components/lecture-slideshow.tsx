@@ -2,6 +2,7 @@
 
 import * as React from 'react'
 import Autoplay from 'embla-carousel-autoplay'
+import Image from 'next/image'
 
 import {
   Carousel,
@@ -10,33 +11,28 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel'
-import { Globe, BookOpen, Pencil, Wind, Mountain, Sun } from 'lucide-react'
+import { PlaceHolderImages } from '@/lib/placeholder-images'
 
 const slideshowContent = [
   {
-    id: 'quote-1',
-    quote: '“Look deep into nature, and then you will understand everything better.” - Albert Einstein',
-    icon: Globe,
+    id: 'slide-1',
+    caption: 'The serene water cycle, a life-giving phenomenon.'
   },
   {
-    id: 'quote-2',
-    quote: '“The Earth has music for those who listen.” - William Shakespeare',
-    icon: Wind,
+    id: 'slide-2',
+    caption: 'Harnessing the power of renewable energy for a brighter future.'
   },
   {
-    id: 'quote-3',
-    quote: '“The mountains are calling and I must go.” - John Muir',
-    icon: Mountain,
+    id: 'slide-3',
+    caption: 'Embracing an eco-friendly lifestyle with reusable items.'
   },
   {
-    id: 'quote-4',
-    quote: '“In every walk with nature, one receives far more than he seeks.” - John Muir',
-    icon: BookOpen,
+    id: 'slide-4',
+    caption: 'A quiz to sharpen your recycling knowledge.'
   },
   {
-    id: 'quote-5',
-    quote: '“Keep your face always toward the sunshine—and shadows will fall behind you.” - Walt Whitman',
-    icon: Sun,
+    id: 'slide-5',
+    caption: 'Celebrating the rich biodiversity of our planet.'
   },
 ]
 
@@ -44,6 +40,11 @@ export default function LectureSlideshow() {
   const plugin = React.useRef(
     Autoplay({ delay: 4000, stopOnInteraction: true })
   )
+
+  const slides = slideshowContent.map(item => {
+    const imageData = PlaceHolderImages.find(p => p.id === item.id)
+    return { ...item, ...imageData }
+  })
 
   return (
     <section>
@@ -58,16 +59,22 @@ export default function LectureSlideshow() {
         }}
       >
         <CarouselContent>
-          {slideshowContent.map((slide, index) => (
-            <CarouselItem key={index}>
+          {slides.map((slide) => (
+            <CarouselItem key={slide.id}>
               <div className="relative w-full h-[300px] md:h-[400px] lg:h-[500px] rounded-lg overflow-hidden bg-primary/10">
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4 md:p-6">
-                  <div className="flex items-center gap-2 mb-4">
-                    {slide.icon && <slide.icon className="w-8 h-8 text-accent animate-pulse" />}
-                  </div>
-                  <blockquote className="text-2xl md:text-4xl font-semibold text-white max-w-3xl mx-auto drop-shadow-lg animate-fade-in animate-slide-in-from-bottom [animation-delay:0.4s]">
-                    {slide.quote}
-                  </blockquote>
+                {slide.imageUrl && (
+                  <Image
+                    src={slide.imageUrl}
+                    alt={slide.description || 'Slideshow image'}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={slide.imageHint}
+                  />
+                )}
+                <div className="absolute inset-0 bg-black/40 flex items-end p-4 md:p-6">
+                  <p className="text-white text-lg md:text-xl font-semibold max-w-2xl animate-fade-in animate-slide-in-from-bottom [animation-delay:0.4s]">
+                    {slide.caption}
+                  </p>
                 </div>
               </div>
             </CarouselItem>
