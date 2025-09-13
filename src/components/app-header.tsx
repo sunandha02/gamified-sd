@@ -16,7 +16,7 @@ export default function AppHeader() {
         </Button>
         <Link href="/" className="flex items-center gap-2">
           <GamifiedIcon />
-          <span className="font-bold text-lg text-white">GameX</span>
+          <span className="font-bold text-lg text-primary">GameX</span>
         </Link>
       </div>
       <div className="flex items-center gap-4">
