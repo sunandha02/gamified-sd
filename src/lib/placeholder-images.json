@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "splash",
-      "description": "A vibrant, lush green forest with sunlight filtering through the canopy.",
-      "imageUrl": "https://picsum.photos/seed/splash1/1920/1080",
-      "imageHint": "forest nature"
+      "description": "A person planting a tree in a lush green field.",
+      "imageUrl": "https://picsum.photos/seed/splash2/800/600",
+      "imageHint": "person planting tree"
     },
     {
       "id": "slide-1",
