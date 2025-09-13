@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "splash",
-      "description": "A person planting a tree in a lush green field.",
-      "imageUrl": "https://picsum.photos/seed/splash2/800/600",
-      "imageHint": "person planting tree"
+      "description": "A vibrant, abstract representation of a blooming ecosystem, symbolizing growth and environmental consciousness.",
+      "imageUrl": "https://picsum.photos/seed/splash3/400/400",
+      "imageHint": "abstract ecosystem"
     },
     {
       "id": "slide-1",

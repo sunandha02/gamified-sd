@@ -8,13 +8,13 @@ export default function SplashScreen() {
 
   return (
     <div className="relative flex items-center justify-center w-full h-full bg-background">
-      <div className="animate-slide-in-from-bottom">
+      <div className="animate-fade-in animate-zoom-in">
         {splashImage && (
           <Image
             src={splashImage.imageUrl}
             alt={splashImage.description}
-            width={800}
-            height={600}
+            width={400}
+            height={400}
             className="object-cover rounded-lg shadow-2xl"
             priority
             data-ai-hint={splashImage.imageHint}
