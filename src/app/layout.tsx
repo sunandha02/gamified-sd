@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import AnimatedBackground from '@/components/animated-background';
 import AppHeader from '@/components/app-header';
+import Sidebar from '@/components/sidebar';
 
 export const metadata: Metadata = {
   title: 'GameX Landing',
@@ -23,11 +24,16 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <AnimatedBackground />
-        <AppHeader />
-        <main className="relative z-10">
-          {children}
-          <Toaster />
-        </main>
+        <div className="flex">
+          <Sidebar />
+          <div className="flex-1 flex flex-col">
+            <AppHeader />
+            <main className="relative z-10">
+              {children}
+              <Toaster />
+            </main>
+          </div>
+        </div>
       </body>
     </html>
   );

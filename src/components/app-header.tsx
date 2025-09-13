@@ -3,15 +3,22 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { GamifiedIcon } from '@/components/gamified-icon';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Menu } from 'lucide-react';
+import { useSidebar } from '@/hooks/use-sidebar';
 
 export default function AppHeader() {
+  const { toggleSidebar } = useSidebar();
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-4 bg-white/20 border-b border-white/20">
-      <Link href="/" className="flex items-center gap-2">
-        <GamifiedIcon />
-        <span className="font-bold text-lg text-white">GameX</span>
-      </Link>
+    <header className="sticky top-0 left-0 right-0 z-50 flex items-center justify-between p-4 bg-white/30 border-b border-white/20">
+      <div className="flex items-center gap-2">
+        <Button variant="ghost" size="icon" onClick={toggleSidebar} className="md:hidden">
+            <Menu />
+        </Button>
+        <Link href="/" className="flex items-center gap-2">
+          <GamifiedIcon />
+          <span className="font-bold text-lg text-white">GameX</span>
+        </Link>
+      </div>
       <div className="flex items-center gap-4">
         <Button asChild size="sm">
           <Link href="/login">
