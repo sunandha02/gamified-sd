@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
+import { useState } from 'react';
 
 type KenBurnsImageProps = {
   imageUrl: string;
@@ -9,9 +10,15 @@ type KenBurnsImageProps = {
 };
 
 export default function KenBurnsImage({ imageUrl, alt, imageHint, animationClass }: KenBurnsImageProps) {
+  const [isZoomed, setIsZoomed] = useState(false);
+
   return (
-    <div className="aspect-video w-full overflow-hidden rounded-lg shadow-lg">
-      <div className={cn('relative h-full w-full', animationClass)}>
+    <div className="aspect-video w-full overflow-hidden rounded-lg shadow-lg cursor-pointer" onClick={() => setIsZoomed(!isZoomed)}>
+      <div className={cn(
+        'relative h-full w-full transform transition-transform duration-500',
+        isZoomed ? 'scale-90' : 'scale-100',
+        animationClass
+      )}>
         <Image
           src={imageUrl}
           alt={alt}

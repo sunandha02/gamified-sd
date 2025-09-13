@@ -14,23 +14,17 @@ export default function MainContent() {
         <div className="w-full">
           <LectureSlideshow />
         </div>
-        <div className="container mx-auto px-4 md:px-6 py-8 mt-16">
-          <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8 md:gap-12">
-            {/* Left Column */}
-            <aside className="lg:col-span-1 xl:col-span-1 space-y-8">
-              {/* Search Bar */}
-              <div className="relative">
-                <h2 className="text-xl font-headline mb-4">Explore</h2>
-                <Input placeholder="Search lectures, games..." className="pl-10 h-11" />
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              </div>
-            </aside>
-
-            {/* Right Column */}
-            <div className="lg:col-span-2 xl:col-span-3 space-y-12">
-              <GameSection />
-              <EnvironmentalPictures />
+        <div className="container mx-auto px-4 md:px-6 py-8 mt-8">
+          <div className="space-y-12">
+            {/* Search Bar */}
+            <div className="relative w-full max-w-lg mx-auto lg:mx-0 lg:max-w-md">
+              <h2 className="text-xl font-headline mb-4">Explore</h2>
+              <Input placeholder="Search lectures, games..." className="pl-10 h-11" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
             </div>
+
+            <GameSection />
+            <EnvironmentalPictures />
           </div>
         </div>
       </main>

@@ -11,7 +11,7 @@ export default function Home() {
     // This effect should only run on the client.
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 5000);
+    }, 1500);
 
     return () => clearTimeout(timer);
   }, []);
