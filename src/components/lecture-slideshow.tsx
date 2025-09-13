@@ -53,7 +53,8 @@ export default function LectureSlideshow() {
   })
 
   return (
-    <div className="w-full">
+    <section>
+       <h2 className="text-2xl md:text-3xl font-bold font-headline mb-6 text-center">Game Highlights</h2>
       <Carousel
         plugins={[plugin.current]}
         className="w-full"
@@ -87,6 +88,6 @@ export default function LectureSlideshow() {
         <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 z-10 hidden sm:flex" />
         <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 z-10 hidden sm:flex" />
       </Carousel>
-    </div>
+    </section>
   )
 }

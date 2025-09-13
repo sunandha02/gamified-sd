@@ -14,7 +14,7 @@ const contactInfo = {
 
 export default function Footer() {
   return (
-    <footer className="bg-background/80 border-t mt-12 py-8">
+    <footer className="bg-transparent border-t mt-12 py-8">
       <div className="container mx-auto px-4 md:px-6">
         <h3 className="text-center text-lg font-headline mb-6">Contact Us</h3>
         <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 text-sm text-muted-foreground">

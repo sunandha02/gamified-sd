@@ -7,14 +7,15 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
+  SidebarTrigger,
 } from '@/components/ui/sidebar';
-import { Home, LogIn, Puzzle, GraduationCap, HelpCircle, Phone } from 'lucide-react';
+import { Home, LogIn, Puzzle, GraduationCap, HelpCircle, Phone, Menu } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { GamifiedIcon } from './gamified-icon';
 
 const menuItems = [
   { href: '/', label: 'Home', icon: Home },
-  { href: '/login', label: 'Login', icon: LogIn },
   { href: '/login', label: 'Quizzes', icon: Puzzle },
   { href: '/login', label: 'Lectures', icon: GraduationCap },
   { href: '/login', label: 'Help', icon: HelpCircle },
@@ -26,6 +27,15 @@ export default function AppSidebar() {
 
   return (
     <Sidebar>
+      <SidebarHeader>
+        <div className="flex items-center gap-2">
+            <GamifiedIcon />
+            <span className="font-bold text-lg group-data-[collapsible=icon]:hidden">GameX</span>
+        </div>
+        <SidebarTrigger>
+          <Menu />
+        </SidebarTrigger>
+      </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
           {menuItems.map((item) => (

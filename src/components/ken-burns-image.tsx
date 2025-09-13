@@ -14,12 +14,13 @@ export default function KenBurnsImage({ imageUrl, alt, imageHint }: KenBurnsImag
 
   return (
     <div 
-      className="aspect-video w-full overflow-hidden rounded-lg shadow-lg cursor-pointer"
-      onClick={() => setIsZoomed(!isZoomed)}
+      className="aspect-video w-full overflow-hidden rounded-lg shadow-lg cursor-pointer transition-transform duration-300 hover:scale-105"
+      onMouseEnter={() => setIsZoomed(true)}
+      onMouseLeave={() => setIsZoomed(false)}
     >
       <div className={cn(
         'relative h-full w-full transform transition-transform duration-500',
-        isZoomed ? 'scale-90' : 'scale-100'
+        isZoomed ? 'scale-110' : 'scale-100'
       )}>
         <Image
           src={imageUrl}

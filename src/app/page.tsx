@@ -16,7 +16,7 @@ export default function Home() {
   }, []);
 
   return (
-    <>
+    <div className='relative z-10'>
       <MainContent />
       <div
         className={cn(
@@ -26,6 +26,6 @@ export default function Home() {
       >
         <SplashScreen />
       </div>
-    </>
+    </div>
   );
 }
