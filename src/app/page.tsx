@@ -8,7 +8,6 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // This effect should only run on the client.
     const timer = setTimeout(() => {
       setLoading(false);
     }, 1500);
@@ -17,7 +16,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main>
+    <>
       <MainContent />
       <div
         className={cn(
@@ -27,6 +26,6 @@ export default function Home() {
       >
         <SplashScreen />
       </div>
-    </main>
+    </>
   );
 }

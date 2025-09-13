@@ -5,7 +5,7 @@ import { SidebarTrigger } from '@/components/ui/sidebar';
 
 export default function Header() {
   return (
-    <header className="p-4 md:p-6 border-b border-black/10">
+    <header className="p-4 md:p-6 border-b border-black/10 bg-background z-10">
       <div className="container mx-auto flex items-center justify-between">
         <div className="flex items-center gap-4">
           <SidebarTrigger className="md:hidden" />
@@ -14,7 +14,7 @@ export default function Header() {
             GameX
           </h1>
         </div>
-        <div className="hidden md:flex items-center gap-2">
+        <div className="flex items-center gap-2">
           <Button asChild size="sm">
             <Link href="/login">Login</Link>
           </Button>

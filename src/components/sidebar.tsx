@@ -7,7 +7,6 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
-  SidebarTrigger,
 } from '@/components/ui/sidebar';
 import { Home, LogIn, Puzzle, GraduationCap, HelpCircle, Phone } from 'lucide-react';
 import Link from 'next/link';
@@ -27,12 +26,6 @@ export default function AppSidebar() {
 
   return (
     <Sidebar>
-      <SidebarHeader>
-        <div className="flex items-center gap-2">
-          <SidebarTrigger />
-          <span className="text-lg font-semibold">GameX</span>
-        </div>
-      </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
           {menuItems.map((item) => (
