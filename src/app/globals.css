@@ -90,6 +90,16 @@
   }
 }
 
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: hsl(var(--primary)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rising-particle {
     animation: none;
