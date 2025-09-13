@@ -66,7 +66,7 @@ export default function LectureSlideshow() {
         <CarouselContent>
           {slides.map((slide, index) => (
             <CarouselItem key={index}>
-              <div className="relative w-full h-[100px] md:h-[120px] lg:h-[140px] rounded-lg overflow-hidden">
+              <div className="relative w-full h-[200px] md:h-[250px] lg:h-[300px] rounded-lg overflow-hidden">
                 {slide.imageUrl && (
                   <Image
                     src={slide.imageUrl}
@@ -77,8 +77,8 @@ export default function LectureSlideshow() {
                   />
                 )}
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4 md:p-6 bg-gradient-to-t from-black/60 to-transparent">
-                  <span className="text-sm font-semibold uppercase tracking-wider text-accent mb-2">{slide.type}</span>
-                  <h3 className="text-3xl md:text-5xl font-bold text-white drop-shadow-lg">{slide.title}</h3>
+                  <span className="text-sm font-semibold uppercase tracking-wider text-accent mb-2 animate-fade-in animate-slide-in-from-bottom [animation-delay:0.2s]">{slide.type}</span>
+                  <h3 className="text-3xl md:text-5xl font-bold text-white drop-shadow-lg animate-fade-in animate-slide-in-from-bottom [animation-delay:0.4s]">{slide.title}</h3>
                 </div>
               </div>
             </CarouselItem>
