@@ -13,8 +13,8 @@ export default function SplashScreen() {
           <Image
             src={splashImage.imageUrl}
             alt={splashImage.description}
-            width={400}
-            height={400}
+            width={150}
+            height={150}
             className="object-cover rounded-lg shadow-2xl"
             priority
             data-ai-hint={splashImage.imageHint}
