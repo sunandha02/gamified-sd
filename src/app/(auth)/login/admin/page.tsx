@@ -38,11 +38,11 @@ export default function AdminLoginPage() {
                 </div>
 
                 <Card className="w-full h-full bg-white/30 backdrop-blur-lg rounded-none md:rounded-r-xl border-none">
-                    <CardHeader className="text-center pt-8">
+                    <CardHeader className="text-center pt-6">
                         <CardTitle className="text-3xl font-bold text-foreground">Admin Login</CardTitle>
                         <CardDescription className="text-muted-foreground">Welcome, Administrator.</CardDescription>
                     </CardHeader>
-                    <CardContent className="px-8 pb-8">
+                    <CardContent className="px-8 pb-6">
                         <form className="space-y-4">
                             <div className="space-y-2">
                                 <Label htmlFor="username">Username</Label>
@@ -59,7 +59,16 @@ export default function AdminLoginPage() {
                             <Button type="submit" className="w-full !mt-6" size="lg">Login</Button>
                         </form>
 
-                        <div className="relative my-6">
+                         <div className="text-center mt-4">
+                          <p className="text-sm text-muted-foreground">
+                            Don't have an account?{' '}
+                            <Link href="/signup" className="font-semibold text-primary hover:underline">
+                              Sign Up
+                            </Link>
+                          </p>
+                        </div>
+
+                        <div className="relative my-4">
                             <div className="absolute inset-0 flex items-center">
                                 <span className="w-full border-t border-muted-foreground/50" />
                             </div>
@@ -80,7 +89,7 @@ export default function AdminLoginPage() {
                             </Button>
                         </div>
 
-                        <div className="mt-6 text-center">
+                        <div className="mt-4 text-center">
                             <Button asChild variant="link" className="text-muted-foreground">
                                 <Link href="/login">
                                     <ArrowLeft className="mr-2 h-4 w-4" />
