@@ -66,7 +66,7 @@ export default function LectureSlideshow() {
         <CarouselContent>
           {slides.map((slide, index) => (
             <CarouselItem key={index}>
-              <div className="relative w-full h-[200px] md:h-[250px] lg:h-[300px]">
+              <div className="relative w-full h-[100px] md:h-[120px] lg:h-[140px] rounded-lg overflow-hidden">
                 {slide.imageUrl && (
                   <Image
                     src={slide.imageUrl}
