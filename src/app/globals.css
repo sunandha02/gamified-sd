@@ -114,8 +114,13 @@
   }
 }
 
+@keyframes drift {
+  from { transform: translateX(-150%); }
+  to { transform: translateX(150%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .swing-animation, .float-animation, .rising-particle {
+  .swing-animation, .float-animation, .rising-particle, .animate-drift {
     animation: none;
   }
 }
@@ -140,4 +145,10 @@
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   filter: blur(1px);
+}
+
+.animate-drift {
+  animation-name: drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
 }
