@@ -140,28 +140,28 @@
       "imageHint": "earth climate"
     },
     {
-        "id": "quiz-1",
-        "description": "A graphic representing HTML code.",
+        "id": "renewable-energy",
+        "description": "A graphic representing renewable energy sources.",
         "imageUrl": "https://picsum.photos/seed/quiz1/600/400",
-        "imageHint": "html code"
+        "imageHint": "renewable energy"
     },
     {
-        "id": "quiz-2",
-        "description": "A colorful graphic showing CSS concepts.",
+        "id": "ocean-conservation",
+        "description": "A colorful graphic showing marine life.",
         "imageUrl": "https://picsum.photos/seed/quiz2/600/400",
-        "imageHint": "css design"
+        "imageHint": "ocean life"
     },
     {
-        "id": "quiz-3",
-        "description": "An icon representing JavaScript logic.",
+        "id": "forest-ecosystems",
+        "description": "An icon representing a dense forest.",
         "imageUrl": "https://picsum.photos/seed/quiz3/600/400",
-        "imageHint": "javascript logo"
+        "imageHint": "forest trees"
     },
     {
-        "id": "quiz-4",
-        "description": "An advanced diagram of React components.",
+        "id": "climate-change",
+        "description": "An advanced diagram of the Earth's climate.",
         "imageUrl": "https://picsum.photos/seed/quiz4/600/400",
-        "imageHint": "react components"
+        "imageHint": "earth climate"
     }
   ]
 }

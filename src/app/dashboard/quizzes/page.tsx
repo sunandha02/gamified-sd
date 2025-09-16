@@ -7,10 +7,11 @@ import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { FileQuestion } from 'lucide-react';
+import Link from 'next/link';
 
 const quizzes = [
   {
-    id: 'quiz-1',
+    id: 'renewable-energy',
     title: 'Renewable Energy Basics',
     description: 'Test your knowledge of solar, wind, and hydro power.',
     questions: 15,
@@ -19,7 +20,7 @@ const quizzes = [
     status: 'Completed',
   },
   {
-    id: 'quiz-2',
+    id: 'ocean-conservation',
     title: 'Ocean Conservation',
     description: 'Dive deep into marine life and ocean preservation facts.',
     questions: 20,
@@ -28,7 +29,7 @@ const quizzes = [
     status: 'In Progress',
   },
   {
-    id: 'quiz-3',
+    id: 'forest-ecosystems',
     title: 'Forest Ecosystems',
     description: 'Explore the secrets of forests and their inhabitants.',
     questions: 25,
@@ -37,7 +38,7 @@ const quizzes = [
     status: 'Not Started',
   },
   {
-    id: 'quiz-4',
+    id: 'climate-change',
     title: 'Climate Change Facts',
     description: 'Challenge your understanding of global warming and its impact.',
     questions: 30,
@@ -92,7 +93,11 @@ export default function QuizzesPage() {
                     <Progress value={quiz.progress} className="h-2 w-full" />
                 </div>
               </div>
-              <Button className="w-full mt-4">{getButtonText(quiz.status)}</Button>
+               <Button asChild className="w-full mt-4">
+                <Link href={`/dashboard/quizzes/${quiz.id}`}>
+                  {getButtonText(quiz.status)}
+                </Link>
+              </Button>
             </CardContent>
           </Card>
         ))}
