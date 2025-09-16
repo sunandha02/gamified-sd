@@ -17,13 +17,21 @@ export default function DashboardHeader() {
   const profileImage = PlaceHolderImages.find(p => p.id === 'game-2');
 
   return (
-    <header className="sticky top-0 z-40 bg-white/30 backdrop-blur-sm border-b border-white/20">
+    <header className="sticky top-0 z-40 bg-card border-b">
       <div className="container mx-auto flex items-center justify-end p-4">
         <div className="flex items-center gap-4">
+          <Button variant="ghost" size="icon">
+            <Bell className="h-6 w-6" />
+            <span className="sr-only">Notifications</span>
+          </Button>
           <div className="flex items-center gap-4">
-            <div className="grid gap-1 text-right">
+            <Avatar className="h-16 w-16 border-2 border-primary">
+              {profileImage && <AvatarImage src={profileImage.imageUrl} alt={user.name} />}
+              <AvatarFallback>AD</AvatarFallback>
+            </Avatar>
+            <div className="grid gap-1 text-left">
               <h1 className="text-xl font-bold text-foreground">{user.name}</h1>
-              <div className="flex items-center gap-4 text-sm text-muted-foreground justify-end">
+              <div className="flex items-center gap-4 text-sm text-muted-foreground">
                   <div className="flex items-center gap-1">
                       <Star className="w-4 h-4 text-yellow-400" />
                       <span>Level {user.level}</span>
@@ -40,15 +48,7 @@ export default function DashboardHeader() {
                 </div>
               </div>
             </div>
-            <Avatar className="h-16 w-16 border-2 border-primary">
-              {profileImage && <AvatarImage src={profileImage.imageUrl} alt={user.name} />}
-              <AvatarFallback>AD</AvatarFallback>
-            </Avatar>
           </div>
-          <Button variant="ghost" size="icon">
-            <Bell className="h-6 w-6" />
-            <span className="sr-only">Notifications</span>
-          </Button>
         </div>
       </div>
     </header>

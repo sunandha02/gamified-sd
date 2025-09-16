@@ -9,7 +9,7 @@ import { useSidebar } from '@/hooks/use-sidebar';
 export default function AppHeader() {
   const { toggleSidebar } = useSidebar();
   return (
-    <header className="sticky top-0 left-0 right-0 z-50 flex items-center justify-between p-4 bg-white/30 backdrop-blur-sm border-b border-white/20">
+    <header className="sticky top-0 left-0 right-0 z-50 flex items-center justify-between p-4 bg-card border-b">
       <div className="flex items-center gap-2">
         <Button variant="ghost" size="icon" onClick={toggleSidebar} className="md:hidden">
             <Menu />
