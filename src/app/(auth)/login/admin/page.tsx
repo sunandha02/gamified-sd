@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { ArrowLeft, Mail } from 'lucide-react';
 import Link from 'next/link';
 import NatureScene from '@/components/nature-scene';
+import { useRouter } from 'next/navigation';
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 48 48" {...props}>
@@ -25,6 +26,13 @@ const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 
 export default function AdminLoginPage() {
+    const router = useRouter();
+
+    const handleLogin = (e: React.FormEvent) => {
+        e.preventDefault();
+        router.push('/dashboard');
+    }
+
     return (
         <div className="relative min-h-screen w-full bg-gradient-to-br from-sky-100 to-blue-200 flex items-center justify-center p-4 overflow-hidden">
             <div className="absolute inset-0 -z-10">
@@ -43,7 +51,7 @@ export default function AdminLoginPage() {
                         <CardDescription className="text-muted-foreground">Welcome, Administrator.</CardDescription>
                     </CardHeader>
                     <CardContent className="px-8 pb-4">
-                        <form className="space-y-2">
+                        <form className="space-y-2" onSubmit={handleLogin}>
                             <div className="space-y-1">
                                 <Label htmlFor="username">Username</Label>
                                 <Input id="username" placeholder="AdminUsername" className="bg-white/80" />

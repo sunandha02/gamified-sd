@@ -89,6 +89,12 @@
       "description": "A close-up of a waterfall in a tropical jungle.",
       "imageUrl": "https://picsum.photos/seed/nature4/600/400",
       "imageHint": "jungle waterfall"
+    },
+    {
+      "id": "profile-avatar",
+      "description": "A placeholder avatar for a student profile.",
+      "imageUrl": "https://picsum.photos/seed/avatar1/200/200",
+      "imageHint": "profile avatar"
     }
   ]
 }
