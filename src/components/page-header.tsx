@@ -30,7 +30,7 @@ export default function PageHeader() {
   const title = getTitle();
 
   return (
-    <header className="sticky top-0 z-40 bg-card/80 backdrop-blur-lg border-b">
+    <header className="sticky top-0 z-40 bg-card border-b">
       <div className="container mx-auto flex items-center justify-between p-2 h-16">
         <div className="flex items-center gap-4">
           <Button variant="ghost" size="icon" asChild>
