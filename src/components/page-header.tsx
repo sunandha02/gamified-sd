@@ -1,7 +1,7 @@
 
 'use client';
 
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Bell } from 'lucide-react';
 import DashboardHeader from './dashboard-header';
@@ -9,9 +9,8 @@ import Link from 'next/link';
 
 export default function PageHeader() {
   const pathname = usePathname();
-  const router = useRouter();
 
-  // Only show the sub-page header on pages other than the main dashboard
+  // Only show the main dashboard header on the /dashboard route
   if (pathname === '/dashboard') {
     return <DashboardHeader />;
   }
@@ -30,6 +29,7 @@ export default function PageHeader() {
           <Button variant="ghost" size="icon" asChild>
             <Link href="/dashboard">
               <ArrowLeft />
+              <span className="sr-only">Back to Dashboard</span>
             </Link>
           </Button>
           <h1 className="text-xl font-bold">{title}</h1>
