@@ -139,7 +139,7 @@ export default function QuizPage() {
                 <p className="text-lg font-semibold mb-6">{currentQuestion.question}</p>
 
                 <RadioGroup 
-                    onValueChange={(value) => handleSelectAnswer(currentQuestionIndex, value)}
+                    onValueValueChange={(value) => handleSelectAnswer(currentQuestionIndex, value)}
                     value={selectedAnswers[currentQuestionIndex]}
                     className="space-y-4"
                 >
