@@ -19,9 +19,11 @@ export default function PageHeader() {
     if (pathname.startsWith('/dashboard/quizzes/')) {
         return 'Quiz Time';
     }
+    if (pathname.startsWith('/materials')) {
+        return 'Educational Materials';
+    }
     const titles: { [key: string]: string } = {
         '/dashboard/video-lectures': 'Video Lectures',
-        '/materials': 'Educational Materials',
         '/dashboard/quizzes': 'Quizzes',
     };
     return titles[pathname] || 'Dashboard';
