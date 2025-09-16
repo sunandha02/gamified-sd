@@ -1,7 +1,7 @@
 
 'use client';
 
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Bell } from 'lucide-react';
 import DashboardHeader from './dashboard-header';
@@ -9,6 +9,7 @@ import Link from 'next/link';
 
 export default function PageHeader() {
   const pathname = usePathname();
+  const router = useRouter();
 
   // Only show the main dashboard header on the /dashboard route
   if (pathname === '/dashboard') {
@@ -18,12 +19,13 @@ export default function PageHeader() {
   const pageTitles: { [key: string]: string } = {
     '/dashboard/video-lectures': 'Video Lectures',
     '/materials': 'Educational Materials',
+    '/dashboard/quizzes': 'Quizzes',
   };
 
   const title = pageTitles[pathname] || 'Dashboard';
 
   return (
-    <header className="sticky top-0 z-40 bg-card border-b">
+    <header className="sticky top-0 z-40 bg-background border-b">
       <div className="container mx-auto flex items-center justify-between p-2 h-16">
         <div className="flex items-center gap-4">
           <Button variant="ghost" size="icon" asChild>

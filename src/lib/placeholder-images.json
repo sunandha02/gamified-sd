@@ -138,6 +138,30 @@
       "description": "Thumbnail for a lecture on climate change.",
       "imageUrl": "https://picsum.photos/seed/lecture6/600/400",
       "imageHint": "earth climate"
+    },
+    {
+        "id": "quiz-1",
+        "description": "A graphic representing HTML code.",
+        "imageUrl": "https://picsum.photos/seed/quiz1/600/400",
+        "imageHint": "html code"
+    },
+    {
+        "id": "quiz-2",
+        "description": "A colorful graphic showing CSS concepts.",
+        "imageUrl": "https://picsum.photos/seed/quiz2/600/400",
+        "imageHint": "css design"
+    },
+    {
+        "id": "quiz-3",
+        "description": "An icon representing JavaScript logic.",
+        "imageUrl": "https://picsum.photos/seed/quiz3/600/400",
+        "imageHint": "javascript logo"
+    },
+    {
+        "id": "quiz-4",
+        "description": "An advanced diagram of React components.",
+        "imageUrl": "https://picsum.photos/seed/quiz4/600/400",
+        "imageHint": "react components"
     }
   ]
 }

@@ -24,7 +24,7 @@ const featureCards = [
     title: 'Quizzes',
     description: 'Test your knowledge and earn points.',
     icon: Puzzle,
-    href: '#',
+    href: '/dashboard/quizzes',
   },
   {
     title: 'Library',
