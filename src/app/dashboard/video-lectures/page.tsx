@@ -7,6 +7,8 @@ import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 
 const lectures = [
   {
@@ -95,6 +97,14 @@ export default function VideoLecturesPage() {
             </CardContent>
           </Card>
         ))}
+      </div>
+      <div className="mt-8 text-center">
+          <Button asChild variant="outline">
+              <Link href="/dashboard">
+                  <ArrowLeft className="mr-2 h-4 w-4" />
+                  Back
+              </Link>
+          </Button>
       </div>
     </div>
   );
