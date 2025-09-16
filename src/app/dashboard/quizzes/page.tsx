@@ -11,8 +11,8 @@ import { FileQuestion } from 'lucide-react';
 const quizzes = [
   {
     id: 'quiz-1',
-    title: 'HTML Basics',
-    description: 'Test your foundational knowledge of HTML.',
+    title: 'Renewable Energy Basics',
+    description: 'Test your knowledge of solar, wind, and hydro power.',
     questions: 15,
     xp: 50,
     progress: 100,
@@ -20,8 +20,8 @@ const quizzes = [
   },
   {
     id: 'quiz-2',
-    title: 'CSS Fundamentals',
-    description: 'Challenge your understanding of CSS selectors and properties.',
+    title: 'Ocean Conservation',
+    description: 'Dive deep into marine life and ocean preservation facts.',
     questions: 20,
     xp: 75,
     progress: 50,
@@ -29,8 +29,8 @@ const quizzes = [
   },
   {
     id: 'quiz-3',
-    title: 'JavaScript for Beginners',
-    description: 'A great starting point for aspiring developers.',
+    title: 'Forest Ecosystems',
+    description: 'Explore the secrets of forests and their inhabitants.',
     questions: 25,
     xp: 100,
     progress: 0,
@@ -38,8 +38,8 @@ const quizzes = [
   },
   {
     id: 'quiz-4',
-    title: 'Advanced React Concepts',
-    description: 'Dive deep into hooks, context, and performance.',
+    title: 'Climate Change Facts',
+    description: 'Challenge your understanding of global warming and its impact.',
     questions: 30,
     xp: 150,
     progress: 0,
