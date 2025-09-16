@@ -10,6 +10,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
 import { Award, CheckCircle, Clock, XCircle } from 'lucide-react';
+import Link from 'next/link';
 
 export default function QuizPage() {
   const params = useParams();
@@ -107,7 +108,9 @@ export default function QuizPage() {
                         ))}
                     </div>
 
-                    <Button onClick={() => window.location.href = '/dashboard/quizzes'}>Back to Quizzes</Button>
+                    <Button asChild>
+                      <Link href="/dashboard">Back to Dashboard</Link>
+                    </Button>
                 </CardContent>
             </Card>
         </div>
