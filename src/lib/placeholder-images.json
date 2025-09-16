@@ -162,6 +162,54 @@
         "description": "An advanced diagram of the Earth's climate.",
         "imageUrl": "https://picsum.photos/seed/quiz4/600/400",
         "imageHint": "earth climate"
+    },
+    {
+      "id": "renewable-basics",
+      "description": "An icon for renewable energy basics.",
+      "imageUrl": "https://picsum.photos/seed/lib1/600/400",
+      "imageHint": "wind turbine"
+    },
+    {
+      "id": "ocean-plastic-video",
+      "description": "Icon about plastic in the ocean.",
+      "imageUrl": "https://picsum.photos/seed/lib2/600/400",
+      "imageHint": "ocean plastic"
+    },
+    {
+      "id": "forest-infographic",
+      "description": "An icon representing a forest infographic.",
+      "imageUrl": "https://picsum.photos/seed/lib3/600/400",
+      "imageHint": "forest data"
+    },
+    {
+      "id": "climate-change-intro",
+      "description": "An icon for an introduction to climate change.",
+      "imageUrl": "https://picsum.photos/seed/lib4/600/400",
+      "imageHint": "earth warming"
+    },
+    {
+      "id": "solar-power-deep-dive",
+      "description": "An icon for a deep dive on solar power.",
+      "imageUrl": "https://picsum.photos/seed/lib5/600/400",
+      "imageHint": "solar panel"
+    },
+    {
+      "id": "coral-bleaching-explained",
+      "description": "An icon explaining coral bleaching.",
+      "imageUrl": "https://picsum.photos/seed/lib6/600/400",
+      "imageHint": "coral reef"
+    },
+    {
+      "id": "deforestation-causes",
+      "description": "An icon about the causes of deforestation.",
+      "imageUrl": "https://picsum.photos/seed/lib7/600/400",
+      "imageHint": "deforestation trees"
+    },
+    {
+      "id": "greenhouse-gases-infographic",
+      "description": "An icon for a greenhouse gases infographic.",
+      "imageUrl": "https://picsum.photos/seed/lib8/600/400",
+      "imageHint": "factory smoke"
     }
   ]
 }

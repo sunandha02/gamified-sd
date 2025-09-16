@@ -1,7 +1,7 @@
 
 'use client';
 
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Bell } from 'lucide-react';
 import DashboardHeader from './dashboard-header';
@@ -9,36 +9,50 @@ import Link from 'next/link';
 
 export default function PageHeader() {
   const pathname = usePathname();
+  const router = useRouter();
 
-  // Only show the main dashboard header on the /dashboard route
   if (pathname === '/dashboard') {
     return <DashboardHeader />;
   }
 
   const getTitle = () => {
     if (pathname.startsWith('/dashboard/quizzes/')) {
-        return 'Quiz Time';
+      return 'Quiz Time';
     }
     if (pathname.startsWith('/materials')) {
-        return 'Educational Materials';
+      return 'Educational Materials';
+    }
+    if (pathname.startsWith('/library/')) {
+        return 'Knowledge Library';
     }
     const titles: { [key: string]: string } = {
-        '/dashboard/video-lectures': 'Video Lectures',
-        '/dashboard/quizzes': 'Quizzes',
+      '/dashboard/video-lectures': 'Video Lectures',
+      '/dashboard/quizzes': 'Quizzes',
+      '/library': 'Knowledge Library',
     };
     return titles[pathname] || 'Dashboard';
-  }
+  };
 
   const title = getTitle();
+
+  const getBackPath = () => {
+    if (pathname.startsWith('/library/')) {
+      return '/library';
+    }
+     if (pathname.startsWith('/dashboard/quizzes/')) {
+      return '/dashboard/quizzes';
+    }
+    return '/dashboard';
+  }
 
   return (
     <header className="sticky top-0 z-40 bg-card border-b">
       <div className="container mx-auto flex items-center justify-between p-2 h-16">
         <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon" asChild>
-            <Link href="/dashboard">
+           <Button variant="ghost" size="icon" asChild>
+            <Link href={getBackPath()}>
               <ArrowLeft />
-              <span className="sr-only">Back to Dashboard</span>
+              <span className="sr-only">Back</span>
             </Link>
           </Button>
           <h1 className="text-xl font-bold">{title}</h1>

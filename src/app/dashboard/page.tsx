@@ -30,7 +30,7 @@ const featureCards = [
     title: 'Library',
     description: 'Access a wealth of resources and materials.',
     icon: BookOpen,
-    href: '#',
+    href: '/library',
   },
 ];
 
