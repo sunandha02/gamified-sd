@@ -1,9 +1,11 @@
 import DashboardHeader from '@/components/dashboard-header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { BookOpen, Gamepad2, Video, Puzzle } from 'lucide-react';
+import { BookOpen, Gamepad2, Video, Puzzle, BookCopy } from 'lucide-react';
 import Link from 'next/link';
 import DashboardTypingAnimation from '@/components/dashboard-typing-animation';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const featureCards = [
   {
@@ -33,6 +35,7 @@ const featureCards = [
 ];
 
 export default function DashboardPage() {
+    const bookImage = PlaceHolderImages.find(p => p.id === 'book-image');
   return (
     <div className="flex flex-col min-h-screen text-foreground font-poppins">
       <DashboardHeader />
@@ -66,6 +69,32 @@ export default function DashboardPage() {
               </div>
             ))}
           </div>
+
+          <Card className="mt-8 bg-white/30 backdrop-blur-lg border-white/20 shadow-lg hover:shadow-xl transition-shadow duration-300">
+             <div className="grid md:grid-cols-2 items-center">
+                <div className="p-8">
+                  <BookCopy className="w-10 h-10 text-primary mb-4" />
+                  <CardTitle className="text-2xl font-bold mb-2">Explore Material</CardTitle>
+                  <CardDescription className="text-muted-foreground mb-4">
+                    Dive into our comprehensive library of educational content.
+                  </CardDescription>
+                   <Button asChild size="lg">
+                    <Link href="/materials">Explore Book Page</Link>
+                  </Button>
+                </div>
+                <div className="relative h-64 md:h-full w-full rounded-r-lg overflow-hidden">
+                    {bookImage && (
+                        <Image
+                            src={bookImage.imageUrl}
+                            alt={bookImage.description}
+                            fill
+                            className="object-cover"
+                            data-ai-hint={bookImage.imageHint}
+                        />
+                    )}
+                </div>
+             </div>
+          </Card>
         </div>
       </div>
     </div>

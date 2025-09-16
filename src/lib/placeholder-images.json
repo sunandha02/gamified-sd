@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -95,6 +96,12 @@
       "description": "A placeholder avatar for a student profile.",
       "imageUrl": "https://picsum.photos/seed/avatar1/200/200",
       "imageHint": "profile avatar"
+    },
+    {
+      "id": "book-image",
+      "description": "An open book on a table, symbolizing learning and knowledge.",
+      "imageUrl": "https://picsum.photos/seed/book1/600/400",
+      "imageHint": "book knowledge"
     }
   ]
 }
