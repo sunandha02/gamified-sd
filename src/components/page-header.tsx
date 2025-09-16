@@ -1,0 +1,43 @@
+
+'use client';
+
+import { usePathname, useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/button';
+import { ArrowLeft, Bell } from 'lucide-react';
+import DashboardHeader from './dashboard-header';
+
+export default function PageHeader() {
+  const pathname = usePathname();
+  const router = useRouter();
+
+  // Only show the sub-page header on pages other than the main dashboard
+  if (pathname === '/dashboard') {
+    return <DashboardHeader />;
+  }
+
+  const pageTitles: { [key: string]: string } = {
+    '/dashboard/video-lectures': 'Video Lectures',
+    '/materials': 'Educational Materials',
+  };
+
+  const title = pageTitles[pathname] || 'Dashboard';
+
+  return (
+    <header className="sticky top-0 z-40 bg-card border-b">
+      <div className="container mx-auto flex items-center justify-between p-2 h-16">
+        <div className="flex items-center gap-4">
+          <Button variant="ghost" size="icon" onClick={() => router.back()}>
+            <ArrowLeft />
+          </Button>
+          <h1 className="text-xl font-bold">{title}</h1>
+        </div>
+        <div className="flex items-center gap-4">
+          <Button variant="ghost" size="icon">
+            <Bell className="h-6 w-6" />
+            <span className="sr-only">Notifications</span>
+          </Button>
+        </div>
+      </div>
+    </header>
+  );
+}

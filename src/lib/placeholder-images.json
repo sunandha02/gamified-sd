@@ -102,6 +102,42 @@
       "description": "An open book on a table, symbolizing learning and knowledge.",
       "imageUrl": "https://picsum.photos/seed/book1/600/400",
       "imageHint": "book knowledge"
+    },
+    {
+      "id": "lecture-1",
+      "description": "Thumbnail for a lecture on photosynthesis.",
+      "imageUrl": "https://picsum.photos/seed/lecture1/600/400",
+      "imageHint": "photosynthesis diagram"
+    },
+    {
+      "id": "lecture-2",
+      "description": "Thumbnail for a lecture on fungi.",
+      "imageUrl": "https://picsum.photos/seed/lecture2/600/400",
+      "imageHint": "forest mushrooms"
+    },
+    {
+      "id": "lecture-3",
+      "description": "Thumbnail for a lecture on ecosystems.",
+      "imageUrl": "https://picsum.photos/seed/lecture3/600/400",
+      "imageHint": "savanna ecosystem"
+    },
+    {
+      "id": "lecture-4",
+      "description": "Thumbnail for a lecture on recycling.",
+      "imageUrl": "https://picsum.photos/seed/lecture4/600/400",
+      "imageHint": "recycling bins"
+    },
+    {
+      "id": "lecture-5",
+      "description": "Thumbnail for a lecture on renewable energy.",
+      "imageUrl": "https://picsum.photos/seed/lecture5/600/400",
+      "imageHint": "wind turbines"
+    },
+    {
+      "id": "lecture-6",
+      "description": "Thumbnail for a lecture on climate change.",
+      "imageUrl": "https://picsum.photos/seed/lecture6/600/400",
+      "imageHint": "earth climate"
     }
   ]
 }

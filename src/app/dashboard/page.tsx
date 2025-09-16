@@ -1,4 +1,4 @@
-import DashboardHeader from '@/components/dashboard-header';
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { BookOpen, Gamepad2, Video, Puzzle, BookCopy } from 'lucide-react';
@@ -12,7 +12,7 @@ const featureCards = [
     title: 'Video Lectures',
     description: 'Watch engaging video lessons from top educators.',
     icon: Video,
-    href: '#',
+    href: '/dashboard/video-lectures',
   },
   {
     title: 'Games',
@@ -37,8 +37,7 @@ const featureCards = [
 export default function DashboardPage() {
     const bookImage = PlaceHolderImages.find(p => p.id === 'book-image');
   return (
-    <div className="flex flex-col min-h-screen text-foreground font-poppins">
-      <DashboardHeader />
+    <div className="flex flex-col text-foreground font-poppins">
       <div className="flex-grow p-4 md:p-8 animate-fade-in">
         <div className="container mx-auto">
           <Card className="w-full bg-white/30 backdrop-blur-lg border-white/20 mb-8 shadow-lg">

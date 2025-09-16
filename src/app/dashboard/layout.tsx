@@ -1,5 +1,6 @@
 import AnimatedBackground from '@/components/animated-background';
 import Sidebar from '@/components/sidebar';
+import PageHeader from '@/components/page-header';
 
 export default function DashboardLayout({
   children,
@@ -11,8 +12,9 @@ export default function DashboardLayout({
       <AnimatedBackground />
       <div className="flex">
         <Sidebar />
-        <div className="flex-1 flex flex-col">
-          <main className="relative z-10">{children}</main>
+        <div className="flex-1 flex flex-col min-h-screen">
+          <PageHeader />
+          <main className="relative z-10 flex-grow">{children}</main>
         </div>
       </div>
     </div>
