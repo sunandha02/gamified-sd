@@ -1,4 +1,5 @@
 
+
 import {
   Accordion,
   AccordionContent,
@@ -6,12 +7,9 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import DashboardLayout from "../dashboard/layout"
-import PageHeader from "@/components/page-header"
 
 export default function MaterialsPage() {
   return (
-    <DashboardLayout>
       <div className="container mx-auto p-4 md:p-8">
         <Card className="mb-8 bg-white/30 backdrop-blur-lg border-white/20 shadow-lg">
           <CardHeader>
@@ -33,6 +31,5 @@ export default function MaterialsPage() {
           ))}
         </Accordion>
       </div>
-    </DashboardLayout>
   )
 }
