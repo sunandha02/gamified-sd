@@ -25,8 +25,7 @@ export default function DashboardHeader() {
             <AvatarFallback>AD</AvatarFallback>
           </Avatar>
           <div className="grid gap-1">
-            <h1 className="text-xl font-bold text-foreground">{user.name}</h1>
-            <div className="flex items-center gap-4 text-sm text-muted-foreground">
+             <div className="flex items-center gap-4 text-sm text-muted-foreground">
                 <div className="flex items-center gap-1">
                     <Star className="w-4 h-4 text-yellow-400" />
                     <span>Level {user.level}</span>
@@ -44,10 +43,13 @@ export default function DashboardHeader() {
             </div>
           </div>
         </div>
-        <Button variant="ghost" size="icon">
-          <Bell className="h-6 w-6" />
-          <span className="sr-only">Notifications</span>
-        </Button>
+        <div className="flex items-center gap-4">
+            <h1 className="text-xl font-bold text-foreground">{user.name}</h1>
+            <Button variant="ghost" size="icon">
+              <Bell className="h-6 w-6" />
+              <span className="sr-only">Notifications</span>
+            </Button>
+        </div>
       </div>
     </header>
   );
