@@ -1,11 +1,10 @@
 // src/firebase/provider.tsx
 'use client';
 
-import { createContext, useContext, ReactNode, useMemo } from 'react';
+import { createContext, useContext, ReactNode } from 'react';
 import { FirebaseApp } from 'firebase/app';
 import { Auth } from 'firebase/auth';
 import { Firestore } from 'firebase/firestore';
-import { initializeFirebase } from './index';
 
 interface FirebaseContextValue {
   app: FirebaseApp | null;
@@ -15,17 +14,16 @@ interface FirebaseContextValue {
 
 const FirebaseContext = createContext<FirebaseContextValue | undefined>(undefined);
 
-export function FirebaseProvider({ children }: { children: ReactNode }) {
-  const { firebaseApp, auth, firestore } = initializeFirebase();
+interface FirebaseProviderProps {
+  children: ReactNode;
+  app: FirebaseApp | null;
+  auth: Auth | null;
+  firestore: Firestore | null;
+}
 
-  const contextValue = useMemo(() => ({
-    app: firebaseApp,
-    auth,
-    firestore,
-  }), [firebaseApp, auth, firestore]);
-
+export function FirebaseProvider({ children, app, auth, firestore }: FirebaseProviderProps) {
   return (
-    <FirebaseContext.Provider value={contextValue}>
+    <FirebaseContext.Provider value={{ app, auth, firestore }}>
       {children}
     </FirebaseContext.Provider>
   );
