@@ -1,3 +1,4 @@
+
 // src/firebase/config.ts
 
 // This file is intentionally left blank.

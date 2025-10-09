@@ -1,3 +1,4 @@
+
 'use client';
 
 import { FirebaseApp, initializeApp, getApps } from 'firebase/app';
