@@ -25,7 +25,7 @@ const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 
-export default function AdminLoginPage() {
+export default function LecturerLoginPage() {
     const router = useRouter();
 
     const handleLogin = (e: React.FormEvent) => {
@@ -47,18 +47,18 @@ export default function AdminLoginPage() {
 
                 <Card className="w-full h-full bg-white/30 backdrop-blur-lg rounded-none md:rounded-r-xl border-none">
                     <CardHeader className="text-center pt-4">
-                        <CardTitle className="text-3xl font-bold text-foreground">Admin Login</CardTitle>
-                        <CardDescription className="text-muted-foreground">Welcome, Administrator.</CardDescription>
+                        <CardTitle className="text-3xl font-bold text-foreground">Lecturer Login</CardTitle>
+                        <CardDescription className="text-muted-foreground">Welcome! Manage your courses and students.</CardDescription>
                     </CardHeader>
                     <CardContent className="px-8 pb-4">
                         <form className="space-y-2" onSubmit={handleLogin}>
                             <div className="space-y-1">
                                 <Label htmlFor="username">Username</Label>
-                                <Input id="username" placeholder="AdminUsername" className="bg-white/80" />
+                                <Input id="username" placeholder="YourUsername" className="bg-white/80" />
                             </div>
                             <div className="space-y-1">
                                 <Label htmlFor="email">Email</Label>
-                                <Input id="email" type="email" placeholder="admin@example.com" className="bg-white/80" />
+                                <Input id="email" type="email" placeholder="lecturer@example.com" className="bg-white/80" />
                             </div>
                             <div className="space-y-1">
                                 <Label htmlFor="password">Password</Label>
@@ -67,7 +67,7 @@ export default function AdminLoginPage() {
                             <Button type="submit" className="w-full !mt-3" size="lg">Login</Button>
                         </form>
 
-                         <div className="text-center mt-2">
+                        <div className="text-center mt-2">
                           <p className="text-sm text-muted-foreground">
                             Don't have an account?{' '}
                             <Link href="/signup" className="font-semibold text-primary hover:underline">
