@@ -17,7 +17,9 @@ import { useRouter } from 'next/navigation';
 
 export default function DashboardHeader() {
   const profileImage = PlaceHolderImages.find(p => p.id === 'game-2');
-  const { user, loading: userLoading } = useUser();
+  const userState = useUser();
+  const user = userState?.user;
+  const userLoading = userState?.loading;
   const auth = useAuth();
   const router = useRouter();
 

@@ -9,7 +9,9 @@ import { useUser } from '@/firebase';
 
 export default function PageHeader() {
   const pathname = usePathname();
-  const { user } = useUser();
+  const userState = useUser();
+  const user = userState?.user;
+
 
   if (!user) {
     // Return a simplified header or nothing if user is not logged in

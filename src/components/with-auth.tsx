@@ -7,7 +7,9 @@ import { Loader2 } from 'lucide-react';
 
 const WithAuth = <P extends object>(WrappedComponent: React.ComponentType<P>) => {
   const AuthComponent = (props: P) => {
-    const { user, loading } = useUser();
+    const userState = useUser();
+    const user = userState?.user;
+    const loading = userState?.loading;
     const router = useRouter();
 
     useEffect(() => {

@@ -9,7 +9,9 @@ import { useUser } from '@/firebase';
 
 export default function AppHeader() {
   const { toggleSidebar } = useSidebar();
-  const { user } = useUser();
+  const userState = useUser();
+  const user = userState?.user;
+
 
   return (
     <header className="sticky top-0 left-0 right-0 z-50 flex items-center justify-between p-4 bg-card border-b">

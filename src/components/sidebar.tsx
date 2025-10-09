@@ -12,7 +12,8 @@ import { useAuth, useUser } from '@/firebase';
 export default function Sidebar() {
   const { isSidebarOpen, toggleSidebar } = useSidebar();
   const pathname = usePathname();
-  const { user } = useUser();
+  const userState = useUser();
+  const user = userState?.user;
   const auth = useAuth();
   const router = useRouter();
 

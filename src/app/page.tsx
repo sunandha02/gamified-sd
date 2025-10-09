@@ -14,7 +14,10 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const { setSidebarOpen } = useSidebar();
   const router = useRouter();
-  const { user, loading: userLoading } = useUser();
+  const userState = useUser();
+  const user = userState?.user;
+  const userLoading = userState?.loading;
+
 
   useEffect(() => {
     const timer = setTimeout(() => {
