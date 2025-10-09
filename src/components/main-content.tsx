@@ -12,8 +12,6 @@ export default function MainContent() {
         <div className="container mx-auto px-4 md:px-6 py-8">
           <div className="space-y-12">
             <HeroSection />
-            <LectureSlideshow />
-            <GameSection />
             <EnvironmentalPictures />
             <ContactForm />
           </div>
