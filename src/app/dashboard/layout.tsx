@@ -1,8 +1,9 @@
+import WithAuth from '@/components/with-auth';
 import AnimatedBackground from '@/components/animated-background';
 import Sidebar from '@/components/sidebar';
 import PageHeader from '@/components/page-header';
 
-export default function DashboardLayout({
+function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -20,3 +21,5 @@ export default function DashboardLayout({
     </div>
   );
 }
+
+export default WithAuth(DashboardLayout);

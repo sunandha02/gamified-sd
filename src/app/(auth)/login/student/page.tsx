@@ -1,13 +1,17 @@
 'use client';
 
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { ArrowLeft, Mail } from 'lucide-react';
+import { ArrowLeft, Mail, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import NatureScene from '@/components/nature-scene';
 import { useRouter } from 'next/navigation';
+import { useAuth } from '@/firebase';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { useToast } from '@/hooks/use-toast';
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 48 48" {...props}>
@@ -27,10 +31,30 @@ const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function StudentLoginPage() {
     const router = useRouter();
+    const auth = useAuth();
+    const { toast } = useToast();
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
 
-    const handleLogin = (e: React.FormEvent) => {
+    const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
-        router.push('/dashboard');
+        if (!auth) return;
+        setIsLoading(true);
+        try {
+            await signInWithEmailAndPassword(auth, email, password);
+            toast({ title: 'Login Successful', description: "Welcome back!" });
+            router.push('/dashboard');
+        } catch (error: any) {
+            console.error("Login error:", error);
+            toast({
+                title: 'Login Failed',
+                description: error.message || 'Please check your credentials and try again.',
+                variant: 'destructive',
+            });
+        } finally {
+            setIsLoading(false);
+        }
     }
 
     return (
@@ -53,18 +77,16 @@ export default function StudentLoginPage() {
                     <CardContent className="px-8 pb-4">
                         <form className="space-y-2" onSubmit={handleLogin}>
                             <div className="space-y-1">
-                                <Label htmlFor="username">Username</Label>
-                                <Input id="username" placeholder="YourUsername" className="bg-white/80" />
-                            </div>
-                            <div className="space-y-1">
                                 <Label htmlFor="email">Email</Label>
-                                <Input id="email" type="email" placeholder="student@example.com" className="bg-white/80" />
+                                <Input id="email" type="email" placeholder="student@example.com" className="bg-white/80" value={email} onChange={(e) => setEmail(e.target.value)} />
                             </div>
                             <div className="space-y-1">
                                 <Label htmlFor="password">Password</Label>
-                                <Input id="password" type="password" placeholder="••••••••" className="bg-white/80" />
+                                <Input id="password" type="password" placeholder="••••••••" className="bg-white/80" value={password} onChange={(e) => setPassword(e.target.value)} />
                             </div>
-                            <Button type="submit" className="w-full !mt-3" size="lg">Login</Button>
+                            <Button type="submit" className="w-full !mt-3" size="lg" disabled={isLoading}>
+                                {isLoading ? <Loader2 className="animate-spin" /> : 'Login'}
+                            </Button>
                         </form>
 
                         <div className="text-center mt-2">

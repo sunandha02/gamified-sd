@@ -8,27 +8,27 @@ import { useSidebar } from '@/hooks/use-sidebar';
 import Sidebar from '@/components/sidebar';
 import AnimatedBackground from '@/components/animated-background';
 import { useRouter } from 'next/navigation';
+import { useUser } from '@/firebase';
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
   const { setSidebarOpen } = useSidebar();
   const router = useRouter();
+  const { user, loading: userLoading } = useUser();
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-      // Example of redirecting to dashboard after splash, assuming user is logged in.
-      // You can replace this with your actual authentication logic.
-      const isLoggedIn = false; // Replace with actual check
-      if (isLoggedIn) {
-        router.push('/dashboard');
-      } else {
-        setSidebarOpen(true);
+      if (!userLoading && user) {
+        // If user is logged in, you might want to redirect them
+        // router.push('/dashboard');
+      } else if (!userLoading) {
+         setSidebarOpen(true);
       }
     }, 1000);
 
     return () => clearTimeout(timer);
-  }, [setSidebarOpen, router]);
+  }, [setSidebarOpen, router, user, userLoading]);
 
   return (
     <div>
