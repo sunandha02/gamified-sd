@@ -27,14 +27,11 @@ export function initializeFirebase() {
       appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
     };
     
-    // Check if the config values are present, otherwise throw an error.
-    if (!firebaseConfig.apiKey) {
-      throw new Error("Missing Firebase API Key");
-    }
-
+    // Initialize Firebase and services
     firebaseApp = initializeApp(firebaseConfig);
     auth = getAuth(firebaseApp);
     firestore = getFirestore(firebaseApp);
+    
   } else {
     // If already initialized, get the existing instances
     firebaseApp = getApps()[0];
