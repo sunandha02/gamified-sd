@@ -20,6 +20,14 @@ export default function AppHeader() {
           <span className="font-bold text-lg text-primary">GameX</span>
         </Link>
       </div>
+      <div className="flex items-center gap-2">
+        <Button asChild variant="ghost">
+          <Link href="/login">Login</Link>
+        </Button>
+        <Button asChild>
+          <Link href="/signup">Sign Up</Link>
+        </Button>
+      </div>
     </header>
   );
 }
