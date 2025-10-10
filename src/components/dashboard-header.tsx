@@ -13,21 +13,33 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu"
 import { useRouter } from 'next/navigation';
+import { useUserStore } from '@/hooks/use-user-store';
 
 export default function DashboardHeader() {
   const profileImage = PlaceHolderImages.find(p => p.id === 'game-2');
   const router = useRouter();
+  const { name, logout } = useUserStore();
 
   const handleLogout = async () => {
+    logout();
     router.push('/');
   };
 
+  const getInitials = (name: string | null) => {
+    if (!name) return 'G';
+    const parts = name.split(' ');
+    if (parts.length > 1) {
+      return parts[0][0] + parts[parts.length - 1][0];
+    }
+    return name[0];
+  }
+
   const userDetails = {
-    name: 'Guest User',
+    name: name || 'Guest User',
     level: 5,
     xp: 75,
     badges: 4,
-    avatarFallback: 'G',
+    avatarFallback: getInitials(name),
   };
 
 

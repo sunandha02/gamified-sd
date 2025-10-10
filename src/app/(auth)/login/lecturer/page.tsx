@@ -10,6 +10,7 @@ import Link from 'next/link';
 import NatureScene from '@/components/nature-scene';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
+import { useUserStore } from '@/hooks/use-user-store';
 
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -31,6 +32,7 @@ const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export default function LecturerLoginPage() {
     const router = useRouter();
     const { toast } = useToast();
+    const { setName } = useUserStore();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [isLoading, setIsLoading] = useState(false);
@@ -41,6 +43,8 @@ export default function LecturerLoginPage() {
         // Simulate API call
         setTimeout(() => {
             if (email && password) {
+                const username = email.split('@')[0];
+                setName(username);
                 toast({ title: 'Login Successful', description: "Welcome back!" });
                 router.push('/dashboard');
             } else {
