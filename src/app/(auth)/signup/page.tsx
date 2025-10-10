@@ -1,7 +1,6 @@
 
 'use client';
 
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -10,49 +9,46 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import Link from 'next/link';
-import { ArrowLeft, Loader2 } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import { ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { useSignupStore } from '@/hooks/use-signup-store';
 
-const signupSchema = z.object({
+const stepOneSchema = z.object({
   firstName: z.string().min(2, "First name must be at least 2 characters"),
   lastName: z.string().min(2, "Last name must be at least 2 characters"),
-  email: z.string().email("Invalid email address"),
-  password: z.string().min(8, "Password must be at least 8 characters"),
+  phoneNumber: z.string().min(10, "Phone number must be at least 10 digits"),
   role: z.enum(["student", "lecturer"], { required_error: "You need to select a role." }),
 });
 
-type SignupForm = z.infer<typeof signupSchema>;
+type StepOneForm = z.infer<typeof stepOneSchema>;
 
-export default function SignupPage() {
-  const [isLoading, setIsLoading] = useState(false);
-  const { toast } = useToast();
+export default function SignupStepOnePage() {
   const router = useRouter();
+  const { formData, setData } = useSignupStore();
 
-  const form = useForm<SignupForm>({
-    resolver: zodResolver(signupSchema),
-    defaultValues: { firstName: '', lastName: '', email: '', password: '' },
+  const form = useForm<StepOneForm>({
+    resolver: zodResolver(stepOneSchema),
+    defaultValues: {
+      firstName: formData.firstName,
+      lastName: formData.lastName,
+      phoneNumber: formData.phoneNumber,
+      role: formData.role
+    },
   });
 
-  const onSubmit = async (data: SignupForm) => {
-    setIsLoading(true);
-    // Simulate API call
-    setTimeout(() => {
-      console.log("Signup data:", data);
-      toast({ title: 'Success', description: "Your account has been created." });
-      router.push('/dashboard');
-      setIsLoading(false);
-    }, 1000);
+  const onSubmit = (data: StepOneForm) => {
+    setData(data);
+    router.push('/signup/step-2');
   };
 
   return (
     <div className="flex items-center justify-center min-h-screen p-4 relative overflow-hidden">
       <Card className="w-full max-w-md shadow-2xl bg-white/10 backdrop-blur-lg border-white/20 text-white">
         <CardHeader className="text-center">
-          <CardTitle className="text-3xl font-headline text-foreground">Create an Account</CardTitle>
+          <CardTitle className="text-3xl font-headline text-foreground">Create an Account (Step 1/3)</CardTitle>
           <CardDescription className='text-muted-foreground'>
-            Join our learning community!
+            Let's start with the basics.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -74,21 +70,15 @@ export default function SignupPage() {
                   </FormItem>
                 )} />
               </div>
-              <FormField control={form.control} name="email" render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-muted-foreground">Email</FormLabel>
-                  <FormControl><Input type="email" placeholder="john.doe@example.com" {...field} className="bg-white/80 text-black" /></FormControl>
-                  <FormMessage />
-                </FormItem>
-              )} />
-              <FormField control={form.control} name="password" render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-muted-foreground">Password</FormLabel>
-                  <FormControl><Input type="password" placeholder="••••••••" {...field} className="bg-white/80 text-black" /></FormControl>
-                  <FormMessage />
-                </FormItem>
-              )} />
 
+               <FormField control={form.control} name="phoneNumber" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-muted-foreground">Phone Number</FormLabel>
+                    <FormControl><Input type="tel" placeholder="e.g. 1234567890" {...field} className="bg-white/80 text-black" /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+              
               <FormField
                 control={form.control}
                 name="role"
@@ -124,9 +114,7 @@ export default function SignupPage() {
                 )}
               />
 
-              <Button type="submit" className="w-full" disabled={isLoading}>
-                {isLoading ? <Loader2 className="animate-spin" /> : 'Create Account'}
-              </Button>
+              <Button type="submit" className="w-full">Next</Button>
             </form>
           </Form>
 
