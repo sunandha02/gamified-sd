@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -12,9 +13,8 @@ import Link from 'next/link';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
-import { useAuth, useFirestore } from '@/firebase';
+import { useAuth } from '@/firebase';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { doc, setDoc } from 'firebase/firestore';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 const signupSchema = z.object({
@@ -32,7 +32,6 @@ export default function SignupPage() {
   const { toast } = useToast();
   const router = useRouter();
   const auth = useAuth();
-  const firestore = useFirestore();
 
   const form = useForm<SignupForm>({
     resolver: zodResolver(signupSchema),
@@ -40,23 +39,12 @@ export default function SignupPage() {
   });
 
   const onSubmit = async (data: SignupForm) => {
-    if (!auth || !firestore) return;
+    if (!auth) return;
     
     setIsLoading(true);
     try {
-      const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
-      const user = userCredential.user;
-
-      // Save user details to Firestore
-      await setDoc(doc(firestore, "users", user.uid), {
-        uid: user.uid,
-        firstName: data.firstName,
-        lastName: data.lastName,
-        email: data.email,
-        role: data.role,
-        createdAt: new Date(),
-      });
-
+      await createUserWithEmailAndPassword(auth, data.email, data.password);
+      
       toast({ title: 'Success', description: "Your account has been created." });
       router.push('/dashboard');
     } catch (error: any) {

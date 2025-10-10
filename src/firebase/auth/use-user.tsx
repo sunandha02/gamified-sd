@@ -1,9 +1,9 @@
+
 // src/firebase/auth/use-user.tsx
 'use client';
 import { Auth, onAuthStateChanged, User } from 'firebase/auth';
 import { useEffect, useState } from 'react';
-import { useAuth, useFirestore } from '../provider';
-import { doc, getDoc, DocumentData } from 'firebase/firestore';
+import { useAuth } from '../provider';
 
 export interface UserProfile extends User {
   firstName?: string;
@@ -13,7 +13,6 @@ export interface UserProfile extends User {
 
 export function useUser() {
   const auth = useAuth();
-  const firestore = useFirestore();
   const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -25,17 +24,9 @@ export function useUser() {
 
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       if (firebaseUser) {
-        if (firestore) {
-          const userDocRef = doc(firestore, 'users', firebaseUser.uid);
-          const userDoc = await getDoc(userDocRef);
-          if (userDoc.exists()) {
-            setUser({ ...firebaseUser, ...userDoc.data() } as UserProfile);
-          } else {
-            setUser(firebaseUser);
-          }
-        } else {
-          setUser(firebaseUser);
-        }
+        // Since we are not using Firestore, we just set the firebase user.
+        // The extra profile information will not be available.
+        setUser(firebaseUser);
       } else {
         setUser(null);
       }
@@ -43,7 +34,7 @@ export function useUser() {
     });
 
     return () => unsubscribe();
-  }, [auth, firestore]);
+  }, [auth]);
 
   return { user, loading };
 }
