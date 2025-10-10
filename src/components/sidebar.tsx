@@ -7,15 +7,12 @@ import Link from 'next/link';
 import { Button } from './ui/button';
 import { GamifiedIcon } from './gamified-icon';
 import { usePathname, useRouter } from 'next/navigation';
-import { useAuth, useUser } from '@/firebase';
 
 export default function Sidebar() {
   const { isSidebarOpen, toggleSidebar } = useSidebar();
   const pathname = usePathname();
-  const userState = useUser();
-  const user = userState?.user;
-  const auth = useAuth();
   const router = useRouter();
+  const user = null; // Mocked user state
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (window.innerWidth < 768) {
@@ -24,13 +21,11 @@ export default function Sidebar() {
   };
   
   const handleLogout = async () => {
-    if (auth) {
-      await auth.signOut();
-      if (window.innerWidth < 768) {
-        toggleSidebar();
-      }
-      router.push('/');
+    // Simulate logout
+    if (window.innerWidth < 768) {
+      toggleSidebar();
     }
+    router.push('/');
   };
 
   const menuItems = [

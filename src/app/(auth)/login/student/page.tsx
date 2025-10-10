@@ -9,8 +9,6 @@ import { ArrowLeft, Mail, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import NatureScene from '@/components/nature-scene';
 import { useRouter } from 'next/navigation';
-import { useAuth } from '@/firebase';
-import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -31,7 +29,6 @@ const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function StudentLoginPage() {
     const router = useRouter();
-    const auth = useAuth();
     const { toast } = useToast();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -39,22 +36,21 @@ export default function StudentLoginPage() {
 
     const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!auth) return;
         setIsLoading(true);
-        try {
-            await signInWithEmailAndPassword(auth, email, password);
-            toast({ title: 'Login Successful', description: "Welcome back!" });
-            router.push('/dashboard');
-        } catch (error: any) {
-            console.error("Login error:", error);
-            toast({
-                title: 'Login Failed',
-                description: error.message || 'Please check your credentials and try again.',
-                variant: 'destructive',
-            });
-        } finally {
+        // Simulate API call
+        setTimeout(() => {
+            if (email && password) {
+                toast({ title: 'Login Successful', description: "Welcome back!" });
+                router.push('/dashboard');
+            } else {
+                toast({
+                    title: 'Login Failed',
+                    description: 'Please check your credentials and try again.',
+                    variant: 'destructive',
+                });
+            }
             setIsLoading(false);
-        }
+        }, 1000);
     }
 
     return (

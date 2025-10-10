@@ -1,4 +1,3 @@
-import WithAuth from '@/components/with-auth';
 import AnimatedBackground from '@/components/animated-background';
 import Sidebar from '@/components/sidebar';
 import PageHeader from '@/components/page-header';
@@ -22,4 +21,4 @@ function DashboardLayout({
   );
 }
 
-export default WithAuth(DashboardLayout);
+export default DashboardLayout;

@@ -12,30 +12,22 @@ import {
   DropdownMenuTrigger,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu"
-import { useAuth, useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
 
 export default function DashboardHeader() {
   const profileImage = PlaceHolderImages.find(p => p.id === 'game-2');
-  const userState = useUser();
-  const user = userState?.user;
-  const userLoading = userState?.loading;
-  const auth = useAuth();
   const router = useRouter();
 
   const handleLogout = async () => {
-    if (auth) {
-      await auth.signOut();
-      router.push('/');
-    }
+    router.push('/');
   };
 
   const userDetails = {
-    name: user?.displayName || user?.email || 'User',
+    name: 'Guest User',
     level: 5,
     xp: 75,
     badges: 4,
-    avatarFallback: user?.email?.charAt(0).toUpperCase() || 'U',
+    avatarFallback: 'G',
   };
 
 

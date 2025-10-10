@@ -13,8 +13,6 @@ import Link from 'next/link';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
-import { useAuth } from '@/firebase';
-import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 const signupSchema = z.object({
@@ -31,7 +29,6 @@ export default function SignupPage() {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
-  const auth = useAuth();
 
   const form = useForm<SignupForm>({
     resolver: zodResolver(signupSchema),
@@ -39,20 +36,14 @@ export default function SignupPage() {
   });
 
   const onSubmit = async (data: SignupForm) => {
-    if (!auth) return;
-    
     setIsLoading(true);
-    try {
-      await createUserWithEmailAndPassword(auth, data.email, data.password);
-      
+    // Simulate API call
+    setTimeout(() => {
+      console.log("Signup data:", data);
       toast({ title: 'Success', description: "Your account has been created." });
       router.push('/dashboard');
-    } catch (error: any) {
-      console.error("Signup error:", error);
-      toast({ title: 'Error', description: error.message || "Failed to create account.", variant: 'destructive' });
-    } finally {
       setIsLoading(false);
-    }
+    }, 1000);
   };
 
   return (

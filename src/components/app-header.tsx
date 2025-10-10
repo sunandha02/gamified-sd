@@ -5,13 +5,10 @@ import { Button } from '@/components/ui/button';
 import { GamifiedIcon } from '@/components/gamified-icon';
 import { ArrowRight, Menu, UserPlus } from 'lucide-react';
 import { useSidebar } from '@/hooks/use-sidebar';
-import { useUser } from '@/firebase';
 
 export default function AppHeader() {
   const { toggleSidebar } = useSidebar();
-  const userState = useUser();
-  const user = userState?.user;
-
+  const user = null; // Mocked user state
 
   return (
     <header className="sticky top-0 left-0 right-0 z-50 flex items-center justify-between p-4 bg-card border-b">

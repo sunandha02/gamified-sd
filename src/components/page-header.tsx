@@ -5,16 +5,17 @@ import { Button } from '@/components/ui/button';
 import { ArrowLeft, Bell } from 'lucide-react';
 import DashboardHeader from './dashboard-header';
 import Link from 'next/link';
-import { useUser } from '@/firebase';
 
 export default function PageHeader() {
   const pathname = usePathname();
-  const userState = useUser();
-  const user = userState?.user;
+  const user = { // Mock user, assuming logged in for dashboard views
+    displayName: 'Guest User',
+    email: 'guest@example.com'
+  };
 
 
   if (!user) {
-    // Return a simplified header or nothing if user is not logged in
+    // This part might not be reached if we direct to a login page, but as a fallback.
     return (
        <header className="sticky top-0 z-40 bg-card border-b">
         <div className="container mx-auto flex items-center justify-between p-2 h-16">
