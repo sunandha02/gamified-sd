@@ -1,7 +1,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { BookOpen, Gamepad2, Video, Puzzle, Users, Trophy, MessageSquare } from 'lucide-react';
+import { BookOpen, Gamepad2, Video, Puzzle } from 'lucide-react';
 import Link from 'next/link';
 import DashboardTypingAnimation from '@/components/dashboard-typing-animation';
 import Image from 'next/image';
@@ -31,18 +31,6 @@ const featureCards = [
     description: 'Access a wealth of resources and materials.',
     icon: BookOpen,
     href: '/library',
-  },
-  {
-    title: 'Leaderboard',
-    description: 'See how you rank against other players.',
-    icon: Trophy,
-    href: '#',
-  },
-    {
-    title: 'Connections',
-    description: 'Connect with other learners and friends.',
-    icon: Users,
-    href: '#',
   },
 ];
 
@@ -84,13 +72,13 @@ export default function DashboardPage() {
           <Card className="mt-8 bg-white/30 backdrop-blur-lg border-white/20 shadow-lg hover:shadow-xl transition-shadow duration-300">
              <div className="grid md:grid-cols-2 items-center">
                 <div className="p-8">
-                  <MessageSquare className="w-10 h-10 text-primary mb-4" />
-                  <CardTitle className="text-2xl font-bold mb-2">Reviews & Comments</CardTitle>
+                  <BookOpen className="w-10 h-10 text-primary mb-4" />
+                  <CardTitle className="text-2xl font-bold mb-2">Explore Material</CardTitle>
                   <CardDescription className="text-muted-foreground mb-4">
-                    See what other learners are saying and share your thoughts.
+                    Browse through course materials, lecture notes, and other educational resources.
                   </CardDescription>
                    <Button asChild size="lg">
-                    <Link href="#">View Reviews</Link>
+                    <Link href="/materials">Browse Materials</Link>
                   </Button>
                 </div>
                 <div className="relative h-64 md:h-full w-full rounded-r-lg overflow-hidden">
