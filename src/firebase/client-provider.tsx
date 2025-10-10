@@ -11,19 +11,19 @@ import { FirebaseProvider } from './provider';
 // This component ensures Firebase is initialized only on the client side.
 export function FirebaseClientProvider({ children }: { children: ReactNode }) {
   const [firebaseInstances, setFirebaseInstances] = useState<{
-    firebaseApp: FirebaseApp | null;
+    app: FirebaseApp | null;
     auth: Auth | null;
     firestore: Firestore | null;
-  }>({ firebaseApp: null, auth: null, firestore: null });
+  }>({ app: null, auth: null, firestore: null });
 
   useEffect(() => {
     // Initialize Firebase on the client after the component has mounted.
     const { firebaseApp, auth, firestore } = initializeFirebase();
-    setFirebaseInstances({ firebaseApp, auth, firestore });
+    setFirebaseInstances({ app: firebaseApp, auth, firestore });
   }, []);
 
   return (
-    <FirebaseProvider app={firebaseInstances.firebaseApp} auth={firebaseInstances.auth} firestore={firebaseInstances.firestore}>
+    <FirebaseProvider app={firebaseInstances.app} auth={firebaseInstances.auth} firestore={firebaseInstances.firestore}>
       {children}
     </FirebaseProvider>
   );
