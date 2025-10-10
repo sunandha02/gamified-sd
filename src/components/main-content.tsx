@@ -13,6 +13,8 @@ export default function MainContent() {
           <div className="space-y-12">
             <HeroSection />
             <EnvironmentalPictures />
+            <GameSection />
+            <LectureSlideshow />
             <ContactForm />
           </div>
         </div>

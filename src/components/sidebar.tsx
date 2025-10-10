@@ -2,17 +2,15 @@
 
 import { useSidebar } from '@/hooks/use-sidebar';
 import { cn } from '@/lib/utils';
-import { Home, LayoutDashboard, Trophy, Users, MessageSquare, HelpCircle, Mail, Menu, X, LogIn, UserPlus, LogOut } from 'lucide-react';
+import { Users, Trophy, MessageSquare, HelpCircle, Mail, Menu, X, Home } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from './ui/button';
 import { GamifiedIcon } from './gamified-icon';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 
 export default function Sidebar() {
   const { isSidebarOpen, toggleSidebar } = useSidebar();
   const pathname = usePathname();
-  const router = useRouter();
-  const user = null; // Mocked user state
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (window.innerWidth < 768) {
@@ -20,25 +18,15 @@ export default function Sidebar() {
     }
   };
   
-  const handleLogout = async () => {
-    // Simulate logout
-    if (window.innerWidth < 768) {
-      toggleSidebar();
-    }
-    router.push('/');
-  };
-
   const menuItems = [
-    { href: '/', label: 'Home', icon: Home, public: true },
-    { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, public: false },
-    { href: '#', label: 'Leaderboard', icon: Trophy, public: false },
-    { href: '#', label: 'Connections', icon: Users, public: false },
-    { href: '#', label: 'Reviews', icon: MessageSquare, public: true },
-    { href: '#', label: 'Help', icon: HelpCircle, public: true },
-    { href: '#', label: 'Contact Us', icon: Mail, public: true },
+    { href: '/', label: 'Home', icon: Home },
+    { href: '#', label: 'Connections', icon: Users },
+    { href: '#', label: 'Leaderboard', icon: Trophy },
+    { href: '#', label: 'Reviews', icon: MessageSquare },
+    { href: '#', label: 'Comments', icon: MessageSquare },
+    { href: '#', label: 'Help', icon: HelpCircle },
+    { href: '#', label: 'Contact Us', icon: Mail },
   ];
-
-  const visibleItems = menuItems.filter(item => item.public || !!user);
 
   return (
     <>
@@ -59,7 +47,7 @@ export default function Sidebar() {
           </Button>
         </div>
         <nav className="flex flex-col p-4 space-y-2 flex-grow">
-          {visibleItems.map((item) => (
+          {menuItems.map((item) => (
              <Button
                 key={item.label}
                 variant={pathname === item.href ? 'secondary' : 'ghost'}
@@ -74,44 +62,6 @@ export default function Sidebar() {
             </Button>
           ))}
         </nav>
-
-        <div className="p-4 border-t">
-          { user ? (
-             <Button
-                variant={'ghost'}
-                className={cn('w-full justify-start', !isSidebarOpen && 'justify-center')}
-                onClick={handleLogout}
-              >
-                <LogOut className={cn('h-5 w-5', isSidebarOpen && 'mr-4')} />
-                <span className={cn(isSidebarOpen ? 'inline' : 'hidden')}>Logout</span>
-            </Button>
-          ) : (
-            <div className="space-y-2">
-              <Button
-                  variant={'ghost'}
-                  className={cn('w-full justify-start', !isSidebarOpen && 'justify-center')}
-                  onClick={!isSidebarOpen ? toggleSidebar : undefined}
-                  asChild
-                >
-                <Link href="/login" onClick={handleLinkClick}>
-                  <LogIn className={cn('h-5 w-5', isSidebarOpen && 'mr-4')} />
-                  <span className={cn(isSidebarOpen ? 'inline' : 'hidden')}>Login</span>
-                </Link>
-              </Button>
-              <Button
-                  variant={'ghost'}
-                  className={cn('w-full justify-start', !isSidebarOpen && 'justify-center')}
-                  onClick={!isSidebarOpen ? toggleSidebar : undefined}
-                  asChild
-                >
-                <Link href="/signup" onClick={handleLinkClick}>
-                  <UserPlus className={cn('h-5 w-5', isSidebarOpen && 'mr-4')} />
-                  <span className={cn(isSidebarOpen ? 'inline' : 'hidden')}>Sign Up</span>
-                </Link>
-              </Button>
-            </div>
-          )}
-        </div>
       </aside>
       {isSidebarOpen && <div onClick={toggleSidebar} className="fixed inset-0 bg-black/50 z-40 md:hidden" />}
     </>
