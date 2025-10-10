@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -32,6 +33,7 @@ export default function StudentLoginPage() {
     const router = useRouter();
     const { toast } = useToast();
     const { setName } = useUserStore();
+    const [name, setUserName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [isLoading, setIsLoading] = useState(false);
@@ -41,15 +43,14 @@ export default function StudentLoginPage() {
         setIsLoading(true);
         // Simulate API call
         setTimeout(() => {
-            if (email && password) {
-                const username = email.split('@')[0];
-                setName(username);
+            if (name && email && password) {
+                setName(name);
                 toast({ title: 'Login Successful', description: "Welcome back!" });
                 router.push('/dashboard');
             } else {
                 toast({
                     title: 'Login Failed',
-                    description: 'Please check your credentials and try again.',
+                    description: 'Please fill in all fields and try again.',
                     variant: 'destructive',
                 });
             }
@@ -76,6 +77,10 @@ export default function StudentLoginPage() {
                     </CardHeader>
                     <CardContent className="px-8 pb-4">
                         <form className="space-y-2" onSubmit={handleLogin}>
+                             <div className="space-y-1">
+                                <Label htmlFor="name">Name</Label>
+                                <Input id="name" type="text" placeholder="Jane Doe" className="bg-white/80" value={name} onChange={(e) => setUserName(e.target.value)} />
+                            </div>
                             <div className="space-y-1">
                                 <Label htmlFor="email">Email</Label>
                                 <Input id="email" type="email" placeholder="student@example.com" className="bg-white/80" value={email} onChange={(e) => setEmail(e.target.value)} />
