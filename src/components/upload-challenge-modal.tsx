@@ -15,11 +15,13 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
+import { useChallengeStore } from '@/hooks/use-challenge-store';
 
 export function UploadChallengeModal({ onOpenChange }: { onOpenChange: (open: boolean) => void }) {
     const { toast } = useToast();
     const [isUploading, setIsUploading] = useState(false);
     const [challengeText, setChallengeText] = useState('');
+    const { addChallenge } = useChallengeStore();
 
     const handleUpload = () => {
         if (!challengeText.trim()) {
@@ -34,11 +36,12 @@ export function UploadChallengeModal({ onOpenChange }: { onOpenChange: (open: bo
         setIsUploading(true);
         // Simulate upload process
         setTimeout(() => {
+            addChallenge(challengeText);
             setIsUploading(false);
             onOpenChange(false);
             toast({
                 title: 'Challenge Published',
-                description: 'The new daily challenge is now live.',
+                description: 'The new daily challenge is now live for all students.',
             });
         }, 1000);
     };
