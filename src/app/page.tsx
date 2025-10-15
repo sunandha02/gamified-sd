@@ -10,16 +10,14 @@ import AnimatedBackground from '@/components/animated-background';
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
-  const { setSidebarOpen } = useSidebar();
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-      setSidebarOpen(true);
     }, 1000);
 
     return () => clearTimeout(timer);
-  }, [setSidebarOpen]);
+  }, []);
 
   return (
     <div>

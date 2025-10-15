@@ -2,15 +2,17 @@
 
 import { useSidebar } from '@/hooks/use-sidebar';
 import { cn } from '@/lib/utils';
-import { Users, Trophy, MessageSquare, HelpCircle, Mail, Menu, X, Home } from 'lucide-react';
+import { Users, Trophy, MessageSquare, HelpCircle, Mail, Menu, X, Home, Goal, BookOpen, Puzzle, Video } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from './ui/button';
 import { GamifiedIcon } from './gamified-icon';
 import { usePathname } from 'next/navigation';
+import { useUserStore } from '@/hooks/use-user-store';
 
 export default function Sidebar() {
   const { isSidebarOpen, toggleSidebar } = useSidebar();
   const pathname = usePathname();
+  const { role } = useUserStore();
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (window.innerWidth < 768) {
@@ -18,15 +20,46 @@ export default function Sidebar() {
     }
   };
   
-  const menuItems = [
+  const commonMenuItems = [
     { href: '/', label: 'Home', icon: Home },
-    { href: '#', label: 'Connections', icon: Users },
-    { href: '#', label: 'Leaderboard', icon: Trophy },
-    { href: '#', label: 'Reviews', icon: MessageSquare },
-    { href: '#', label: 'Comments', icon: MessageSquare },
     { href: '#', label: 'Help', icon: HelpCircle },
     { href: '#', label: 'Contact Us', icon: Mail },
   ];
+
+  const studentMenuItems = [
+    { href: '/dashboard/leaderboard', label: 'Leaderboard', icon: Trophy },
+    { href: '/dashboard/challenges', label: 'Challenges', icon: Goal },
+    { href: '/dashboard/quizzes', label: 'Quizzes', icon: Puzzle },
+    { href: '/dashboard/video-lectures', label: 'Lectures', icon: Video },
+    { href: '/library', label: 'Library', icon: BookOpen },
+    { href: '/materials', label: 'Materials', icon: BookOpen },
+  ];
+  
+  const lecturerMenuItems = [
+    { href: '#', label: 'Students', icon: Users },
+    { href: '#', label: 'Reviews', icon: MessageSquare },
+  ];
+
+  const getMenuItems = () => {
+    if (pathname.startsWith('/dashboard') || pathname.startsWith('/library') || pathname.startsWith('/materials')) {
+      if (role === 'lecturer') {
+        return [...lecturerMenuItems, ...commonMenuItems];
+      }
+      return [...studentMenuItems, ...commonMenuItems];
+    }
+    // Default for home page
+    return [
+      { href: '/', label: 'Home', icon: Home },
+      { href: '#', label: 'Connections', icon: Users },
+      { href: '#', label: 'Leaderboard', icon: Trophy },
+      { href: '#', label: 'Reviews', icon: MessageSquare },
+      { href: '#', label: 'Comments', icon: MessageSquare },
+      { href: '#', label: 'Help', icon: HelpCircle },
+      { href: '#', label: 'Contact Us', icon: Mail },
+    ];
+  }
+
+  const menuItems = getMenuItems();
 
   return (
     <>

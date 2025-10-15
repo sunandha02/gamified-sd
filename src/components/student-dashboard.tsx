@@ -1,7 +1,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { BookOpen, Gamepad2, Video, Puzzle } from 'lucide-react';
+import { BookOpen, Gamepad2, Video, Puzzle, Trophy, Goal } from 'lucide-react';
 import Link from 'next/link';
 import DashboardTypingAnimation from '@/components/dashboard-typing-animation';
 import Image from 'next/image';
@@ -15,12 +15,6 @@ const featureCards = [
     href: '/dashboard/video-lectures',
   },
   {
-    title: 'Games',
-    description: 'Learn through interactive and fun games.',
-    icon: Gamepad2,
-    href: '#',
-  },
-  {
     title: 'Quizzes',
     description: 'Test your knowledge and earn points.',
     icon: Puzzle,
@@ -31,6 +25,24 @@ const featureCards = [
     description: 'Access a wealth of resources and materials.',
     icon: BookOpen,
     href: '/library',
+  },
+  {
+    title: 'Daily Challenges',
+    description: 'Take on daily challenges to earn extra points.',
+    icon: Goal,
+    href: '/dashboard/challenges',
+  },
+  {
+    title: 'Leaderboard',
+    description: 'See how you rank against other students.',
+    icon: Trophy,
+    href: '/dashboard/leaderboard',
+  },
+  {
+    title: 'Games',
+    description: 'Learn through interactive and fun games.',
+    icon: Gamepad2,
+    href: '#',
   },
 ];
 

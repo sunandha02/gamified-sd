@@ -42,6 +42,8 @@ export default function PageHeader() {
     const titles: { [key: string]: string } = {
       '/dashboard/video-lectures': 'Video Lectures',
       '/dashboard/quizzes': 'Quizzes',
+      '/dashboard/challenges': 'Daily Challenges',
+      '/dashboard/leaderboard': 'Leaderboard',
       '/library': 'Knowledge Library',
     };
     return titles[pathname] || 'Dashboard';
