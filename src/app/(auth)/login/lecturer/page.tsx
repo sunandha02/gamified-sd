@@ -48,7 +48,7 @@ export default function LecturerLoginPage() {
                 setName(userName);
                 setRole('lecturer');
                 toast({ title: 'Login Successful', description: "Welcome back!" });
-                router.push('/dashboard/lecturer-dashboard');
+                router.push('/dashboard');
             } else {
                 toast({
                     title: 'Login Failed',
