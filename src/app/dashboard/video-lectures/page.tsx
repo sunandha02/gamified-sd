@@ -19,7 +19,8 @@ export default function VideoLecturesPage() {
     // Use a hash of the id to deterministically pick an image
     const imageId = `lecture-${lecture.id.charCodeAt(lecture.id.length - 1) % 6 + 1}`;
     const imageData = PlaceHolderImages.find(p => p.id === imageId);
-    return { ...lecture, ...imageData };
+    // Important: retain original lecture id by spreading lecture first
+    return { ...imageData, ...lecture };
   });
 
   return (
