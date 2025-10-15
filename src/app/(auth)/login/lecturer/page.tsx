@@ -33,8 +33,8 @@ const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export default function LecturerLoginPage() {
     const router = useRouter();
     const { toast } = useToast();
-    const { setName } = useUserStore();
-    const [name, setUserName] = useState('');
+    const { setName, setRole } = useUserStore();
+    const [userName, setUserNameState] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [isLoading, setIsLoading] = useState(false);
@@ -44,10 +44,11 @@ export default function LecturerLoginPage() {
         setIsLoading(true);
         // Simulate API call
         setTimeout(() => {
-            if (name && email && password) {
-                setName(name);
+            if (userName && email && password) {
+                setName(userName);
+                setRole('lecturer');
                 toast({ title: 'Login Successful', description: "Welcome back!" });
-                router.push('/dashboard');
+                router.push('/dashboard/lecturer-dashboard');
             } else {
                 toast({
                     title: 'Login Failed',
@@ -80,7 +81,7 @@ export default function LecturerLoginPage() {
                         <form className="space-y-2" onSubmit={handleLogin}>
                             <div className="space-y-1">
                                 <Label htmlFor="name">Name</Label>
-                                <Input id="name" type="text" placeholder="John Doe" className="bg-white/80" value={name} onChange={(e) => setUserName(e.target.value)} />
+                                <Input id="name" type="text" placeholder="John Doe" className="bg-white/80" value={userName} onChange={(e) => setUserNameState(e.target.value)} />
                             </div>
                             <div className="space-y-1">
                                 <Label htmlFor="email">Email</Label>
