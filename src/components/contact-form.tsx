@@ -2,12 +2,12 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Mail, Phone, Instagram } from "lucide-react";
+import { Mail, Phone, Instagram, Info } from "lucide-react";
 import Link from "next/link";
 
 export default function ContactForm() {
   return (
-    <section className="py-12 bg-card/50 backdrop-blur-lg border border-white/20 rounded-lg shadow-2xl">
+    <section id="contact" className="py-12 bg-card/50 backdrop-blur-lg border border-white/20 rounded-lg shadow-2xl">
       <div className="container mx-auto px-4">
         <h2 className="text-3xl font-bold text-center mb-8 text-foreground">Contact Us</h2>
         <div className="max-w-2xl mx-auto text-center">
@@ -22,6 +22,10 @@ export default function ContactForm() {
                  <div className="flex items-center justify-center gap-3">
                     <Phone className="w-6 h-6 text-primary"/>
                     <span className="text-lg text-foreground">+1 (800) 555-0199</span>
+                </div>
+                 <div className="flex items-center justify-center gap-3">
+                    <Info className="w-6 h-6 text-primary"/>
+                    <span className="text-lg text-foreground">Assessor Number: 123-456-789</span>
                 </div>
             </div>
 

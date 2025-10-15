@@ -19,10 +19,10 @@ export default function Sidebar() {
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     // If sidebar is collapsed on desktop, expand it.
     if (!isSidebarOpen && window.innerWidth >= 768) {
-      toggleSidebar();
+      // Don't prevent default, just expand
     }
     // On mobile, always toggle sidebar on click to close it after navigation.
-    else if (isSidebarOpen && window.innerWidth < 768) {
+    if (isSidebarOpen && window.innerWidth < 768) {
       toggleSidebar();
     }
   };
@@ -61,7 +61,7 @@ export default function Sidebar() {
       { href: '/dashboard/connections', label: 'Connections', icon: Users },
       { href: '#', label: 'Leaderboard', icon: Trophy },
       { href: '/dashboard/reviews', label: 'Reviews', icon: MessageSquare },
-      { href: '#', label: 'Contact Us', icon: Mail },
+      { href: '#contact', label: 'Contact Us', icon: Mail },
       { href: '/help', label: 'Help', icon: HelpCircle },
     ];
   }
