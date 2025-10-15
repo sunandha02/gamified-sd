@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useSidebar } from '@/hooks/use-sidebar';
@@ -15,7 +16,10 @@ export default function Sidebar() {
   const { role } = useUserStore();
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (window.innerWidth < 768) {
+    if (!isSidebarOpen) {
+      e.preventDefault();
+      toggleSidebar();
+    } else if (window.innerWidth < 768) {
       toggleSidebar();
     }
   };
@@ -85,7 +89,6 @@ export default function Sidebar() {
                 key={item.label}
                 variant={pathname === item.href ? 'secondary' : 'ghost'}
                 className={cn('w-full justify-start', !isSidebarOpen && 'justify-center')}
-                onClick={!isSidebarOpen && isSidebarOpen ? toggleSidebar : undefined}
                 asChild
               >
               <Link href={item.href} onClick={handleLinkClick}>
