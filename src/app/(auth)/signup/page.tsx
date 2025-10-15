@@ -93,7 +93,7 @@ export default function SignupStepOnePage() {
                       >
                         <FormItem className="flex items-center space-x-2 space-y-0">
                           <FormControl>
-                            <RadioGroupItem value="student" id="role-student" className="text-white bg-white/80" />
+                            <RadioGroupItem value="student" id="role-student" />
                           </FormControl>
                           <FormLabel htmlFor="role-student" className="font-normal text-muted-foreground">
                             Student
@@ -101,7 +101,7 @@ export default function SignupStepOnePage() {
                         </FormItem>
                         <FormItem className="flex items-center space-x-2 space-y-0">
                           <FormControl>
-                            <RadioGroupItem value="lecturer" id="role-lecturer" className="text-white bg-white/80" />
+                            <RadioGroupItem value="lecturer" id="role-lecturer" />
                           </FormControl>
                           <FormLabel htmlFor="role-lecturer" className="font-normal text-muted-foreground">
                             Lecturer
