@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ArrowLeft, Building, School, Trophy, Calendar } from 'lucide-react';
 import Link from 'next/link';
+import { useToast } from '@/hooks/use-toast';
 
 const organizations = [
   { name: 'UNESCO', logo: 'https://picsum.photos/seed/unesco/40/40' },
@@ -26,6 +27,14 @@ const upcomingCompetitions = [
 ];
 
 export default function ConnectionsPage() {
+    const { toast } = useToast();
+
+    const handleConnectClick = () => {
+        toast({
+            title: 'Connected!',
+            description: 'You have connected to them.',
+        });
+    };
 
     return (
         <div className="container mx-auto p-4 md:p-8">
@@ -46,7 +55,7 @@ export default function ConnectionsPage() {
                                         </Avatar>
                                         <span className="font-semibold">{org.name}</span>
                                     </div>
-                                    <Button>Connect to Them</Button>
+                                    <Button onClick={handleConnectClick}>Connect to Them</Button>
                                 </li>
                             ))}
                         </ul>
@@ -72,7 +81,7 @@ export default function ConnectionsPage() {
                                             <p className="text-sm text-muted-foreground">{school.award}</p>
                                         </div>
                                     </div>
-                                    <Button variant="secondary">Connect</Button>
+                                    <Button variant="secondary" onClick={handleConnectClick}>Connect</Button>
                                 </li>
                             ))}
                         </ul>
@@ -98,7 +107,7 @@ export default function ConnectionsPage() {
                                             <p className="text-sm text-muted-foreground">{school.competition} - {new Date(school.date).toLocaleDateString()}</p>
                                         </div>
                                     </div>
-                                    <Button variant="secondary">Connect</Button>
+                                    <Button variant="secondary" onClick={handleConnectClick}>Connect</Button>
                                 </li>
                             ))}
                         </ul>
