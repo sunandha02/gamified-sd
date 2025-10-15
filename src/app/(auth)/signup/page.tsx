@@ -88,22 +88,18 @@ export default function SignupStepOnePage() {
                     <FormControl>
                       <RadioGroup
                         onValueChange={field.onChange}
-                        defaultValue={field.value}
+                        value={field.value}
                         className="flex space-x-4"
                       >
                         <FormItem className="flex items-center space-x-2 space-y-0">
-                          <FormControl>
-                            <RadioGroupItem value="student" className="text-white bg-white/80" />
-                          </FormControl>
-                          <FormLabel className="font-normal text-muted-foreground">
+                          <RadioGroupItem value="student" id="role-student" className="text-white bg-white/80" />
+                          <FormLabel htmlFor="role-student" className="font-normal text-muted-foreground">
                             Student
                           </FormLabel>
                         </FormItem>
                         <FormItem className="flex items-center space-x-2 space-y-0">
-                          <FormControl>
-                            <RadioGroupItem value="lecturer" className="text-white bg-white/80" />
-                          </FormControl>
-                          <FormLabel className="font-normal text-muted-foreground">
+                          <RadioGroupItem value="lecturer" id="role-lecturer" className="text-white bg-white/80" />
+                          <FormLabel htmlFor="role-lecturer" className="font-normal text-muted-foreground">
                             Lecturer
                           </FormLabel>
                         </FormItem>
