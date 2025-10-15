@@ -1,3 +1,4 @@
+
 'use client';
 
 import { usePathname } from 'next/navigation';
@@ -45,6 +46,7 @@ export default function PageHeader() {
       '/dashboard/challenges': 'Daily Challenges',
       '/dashboard/leaderboard': 'Leaderboard',
       '/library': 'Knowledge Library',
+      '/dashboard/reviews': 'Reviews',
     };
     return titles[pathname] || 'Dashboard';
   };

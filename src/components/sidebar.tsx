@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useSidebar } from '@/hooks/use-sidebar';
@@ -16,10 +17,10 @@ export default function Sidebar() {
   const { role } = useUserStore();
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (!isSidebarOpen) {
+    if (!isSidebarOpen && window.innerWidth < 768) {
       e.preventDefault();
       toggleSidebar();
-    } else if (window.innerWidth < 768) {
+    } else if (isSidebarOpen && window.innerWidth < 768) {
       toggleSidebar();
     }
   };
@@ -37,11 +38,12 @@ export default function Sidebar() {
     { href: '/dashboard/video-lectures', label: 'Lectures', icon: Video },
     { href: '/library', label: 'Library', icon: BookOpen },
     { href: '/materials', label: 'Materials', icon: BookOpen },
+    { href: '/dashboard/reviews', label: 'Reviews', icon: MessageSquare },
   ];
   
   const lecturerMenuItems = [
     { href: '#', label: 'Students', icon: Users },
-    { href: '#', label: 'Reviews', icon: MessageSquare },
+    { href: '/dashboard/reviews', label: 'Reviews', icon: MessageSquare },
   ];
 
   const getMenuItems = () => {
@@ -56,7 +58,7 @@ export default function Sidebar() {
       { href: '/', label: 'Home', icon: Home },
       { href: '#', label: 'Connections', icon: Users },
       { href: '#', label: 'Leaderboard', icon: Trophy },
-      { href: '#', label: 'Reviews', icon: MessageSquare },
+      { href: '/dashboard/reviews', label: 'Reviews', icon: MessageSquare },
       { href: '#', label: 'Comments', icon: MessageSquare },
       { href: '#', label: 'Help', icon: HelpCircle },
       { href: '#', label: 'Contact Us', icon: Mail },
