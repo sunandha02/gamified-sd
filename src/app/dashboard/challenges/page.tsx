@@ -5,23 +5,32 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, ArrowLeft } from 'lucide-react';
+import { Loader2, ArrowLeft, Upload, File as FileIcon } from 'lucide-react';
 import { useState } from 'react';
 import Link from 'next/link';
 import { useChallengeStore } from '@/hooks/use-challenge-store';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 const ChallengeItem = ({ challenge }: { challenge: { id: string, question: string, xp: number } }) => {
     const [answer, setAnswer] = useState('');
+    const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const { toast } = useToast();
     const { submitAnswer } = useChallengeStore();
 
+    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        if (event.target.files && event.target.files.length > 0) {
+            setSelectedFile(event.target.files[0]);
+        }
+    };
+
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        if (answer.trim().length < 20) {
+        if (answer.trim().length < 10) {
             toast({
                 title: 'Answer too short',
-                description: 'Please provide a more detailed answer (at least 20 characters).',
+                description: 'Please provide a more detailed answer (at least 10 characters).',
                 variant: 'destructive',
             });
             return;
@@ -29,13 +38,15 @@ const ChallengeItem = ({ challenge }: { challenge: { id: string, question: strin
 
         setIsSubmitting(true);
         setTimeout(() => {
-            submitAnswer(challenge.id, answer);
+            const submissionDetails = `Answer: ${answer}` + (selectedFile ? ` | File: ${selectedFile.name}` : '');
+            submitAnswer(challenge.id, submissionDetails);
             setIsSubmitting(false);
             toast({
                 title: 'Challenge Submitted!',
                 description: `Congratulations! You've earned ${challenge.xp} XP.`,
             });
             setAnswer('');
+            setSelectedFile(null);
         }, 1000);
     };
 
@@ -49,17 +60,42 @@ const ChallengeItem = ({ challenge }: { challenge: { id: string, question: strin
                 <CardDescription>{challenge.question}</CardDescription>
             </CardHeader>
             <CardContent>
-                <form onSubmit={handleSubmit}>
-                    <Textarea
-                        placeholder="Type your answer here..."
-                        rows={5}
-                        value={answer}
-                        onChange={(e) => setAnswer(e.target.value)}
-                        className="bg-white/80 mb-4"
-                    />
+                <form onSubmit={handleSubmit} className="space-y-6">
+                    <div>
+                        <Label htmlFor={`answer-${challenge.id}`} className="font-semibold">Your written response:</Label>
+                        <Textarea
+                            id={`answer-${challenge.id}`}
+                            placeholder="Type your answer here..."
+                            rows={4}
+                            value={answer}
+                            onChange={(e) => setAnswer(e.target.value)}
+                            className="bg-white/80 mt-2"
+                        />
+                    </div>
+
+                    <div>
+                        <Label htmlFor={`file-upload-${challenge.id}`} className="font-semibold">Upload evidence (optional):</Label>
+                        <Input 
+                            id={`file-upload-${challenge.id}`}
+                            type="file"
+                            onChange={handleFileChange}
+                            className="mt-2 bg-white/80"
+                            accept="image/*,video/*,.pdf,.doc,.docx,.txt"
+                        />
+                        <p className="text-xs text-muted-foreground mt-1">
+                            Supported files: Images (JPG, PNG), Videos (MP4), Documents (PDF, DOCX). Max 50MB.
+                        </p>
+                         {selectedFile && (
+                            <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground bg-background/50 p-2 rounded-md">
+                                <FileIcon className="h-4 w-4" />
+                                <span>{selectedFile.name} ({(selectedFile.size / 1024 / 1024).toFixed(2)} MB)</span>
+                            </div>
+                        )}
+                    </div>
+                    
                     <Button type="submit" className="w-full" disabled={isSubmitting}>
                         {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                        Submit Answer
+                        Submit Answer & File
                     </Button>
                 </form>
             </CardContent>
