@@ -39,6 +39,7 @@ export default function Sidebar() {
     { href: '/library', label: 'Library', icon: BookOpen },
     { href: '/materials', label: 'Materials', icon: BookOpen },
     { href: '/dashboard/reviews', label: 'Reviews', icon: MessageSquare },
+    { href: '/dashboard/connections', label: 'Connections', icon: Users },
   ];
   
   const lecturerMenuItems = [
@@ -56,7 +57,7 @@ export default function Sidebar() {
     // Default for home page
     return [
       { href: '/', label: 'Home', icon: Home },
-      { href: '#', label: 'Connections', icon: Users },
+      { href: '/dashboard/connections', label: 'Connections', icon: Users },
       { href: '#', label: 'Leaderboard', icon: Trophy },
       { href: '/dashboard/reviews', label: 'Reviews', icon: MessageSquare },
       { href: '#', label: 'Comments', icon: MessageSquare },

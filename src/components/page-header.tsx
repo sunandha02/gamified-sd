@@ -47,6 +47,7 @@ export default function PageHeader() {
       '/dashboard/leaderboard': 'Leaderboard',
       '/library': 'Knowledge Library',
       '/dashboard/reviews': 'Reviews',
+      '/dashboard/connections': 'Connections',
     };
     return titles[pathname] || 'Dashboard';
   };
