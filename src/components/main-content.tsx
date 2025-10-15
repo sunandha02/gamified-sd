@@ -1,3 +1,4 @@
+
 'use client';
 import { useState } from 'react';
 import Footer from './footer';
@@ -12,8 +13,6 @@ export default function MainContent() {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
   const handleProtectedClick = (e: React.MouseEvent) => {
-    // This function will stop the default link behavior and open the modal instead.
-    // We attach it to the parent container of protected sections.
     e.preventDefault();
     setIsAuthModalOpen(true);
   };
@@ -34,9 +33,7 @@ export default function MainContent() {
               <div onClickCapture={handleProtectedClick}>
                 <LectureSlideshow />
               </div>
-              <div onClickCapture={handleProtectedClick}>
-                <ContactForm />
-              </div>
+              <ContactForm />
             </div>
           </div>
         </div>

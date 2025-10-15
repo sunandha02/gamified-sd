@@ -40,6 +40,9 @@ export default function PageHeader() {
     if (pathname.startsWith('/library/')) {
         return 'Knowledge Library';
     }
+    if (pathname.startsWith('/help')) {
+        return 'Help Center';
+    }
     const titles: { [key: string]: string } = {
       '/dashboard/video-lectures': 'Video Lectures',
       '/dashboard/quizzes': 'Quizzes',

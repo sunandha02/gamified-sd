@@ -29,8 +29,7 @@ export default function Sidebar() {
   
   const commonMenuItems = [
     { href: '/', label: 'Home', icon: Home },
-    { href: '#', label: 'Help', icon: HelpCircle },
-    { href: '#', label: 'Contact Us', icon: Mail },
+    { href: '/help', label: 'Help', icon: HelpCircle },
   ];
 
   const studentMenuItems = [
@@ -50,7 +49,7 @@ export default function Sidebar() {
   ];
 
   const getMenuItems = () => {
-    if (pathname.startsWith('/dashboard') || pathname.startsWith('/library') || pathname.startsWith('/materials')) {
+    if (pathname.startsWith('/dashboard') || pathname.startsWith('/library') || pathname.startsWith('/materials') || pathname.startsWith('/help')) {
       if (role === 'lecturer') {
         return [...lecturerMenuItems, ...commonMenuItems];
       }
@@ -63,8 +62,7 @@ export default function Sidebar() {
       { href: '#', label: 'Leaderboard', icon: Trophy },
       { href: '/dashboard/reviews', label: 'Reviews', icon: MessageSquare },
       { href: '#', label: 'Comments', icon: MessageSquare },
-      { href: '#', label: 'Help', icon: HelpCircle },
-      { href: '#', label: 'Contact Us', icon: Mail },
+      { href: '/help', label: 'Help', icon: HelpCircle },
     ];
   }
 
