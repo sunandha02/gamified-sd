@@ -3,7 +3,8 @@
 
 import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { libraryResources, LibraryResource } from '@/lib/library-data';
+import { LibraryResource } from '@/lib/library-data';
+import { useLibraryStore } from '@/hooks/use-library-store';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -16,6 +17,7 @@ export default function ResourcePage() {
   const params = useParams();
   const router = useRouter();
   const { toast } = useToast();
+  const { resources } = useLibraryStore();
   const resourceId = params.resourceId as string;
   
   const [resource, setResource] = useState<LibraryResource | null>(null);
@@ -23,14 +25,14 @@ export default function ResourcePage() {
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    const foundResource = libraryResources.find(r => r.id === resourceId);
+    const foundResource = resources.find(r => r.id === resourceId);
     if (foundResource) {
       setResource(foundResource);
       // In a real app, you'd fetch the read status from user data
       const readStatus = localStorage.getItem(`resource_${resourceId}_read`) === 'true';
       setIsRead(readStatus);
     }
-  }, [resourceId]);
+  }, [resourceId, resources]);
 
   const handleMarkAsRead = () => {
     if (isRead) return;
@@ -47,7 +49,7 @@ export default function ResourcePage() {
     }, 500);
   };
   
-  const resourceImage = PlaceHolderImages.find(p => p.id === resource?.id);
+  const resourceImage = PlaceHolderImages.find(p => p.id.startsWith('lib'));
 
   if (!resource) {
     return (

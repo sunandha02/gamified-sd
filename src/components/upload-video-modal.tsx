@@ -12,14 +12,19 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
+import { useLectureStore } from '@/hooks/use-lecture-store';
 
 export function UploadVideoModal({ onOpenChange }: { onOpenChange: (open: boolean) => void }) {
     const { toast } = useToast();
+    const { addLecture } = useLectureStore();
     const [isUploading, setIsUploading] = useState(false);
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
+    const [title, setTitle] = useState('');
+    const [duration, setDuration] = useState('');
 
     const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         if (event.target.files && event.target.files.length > 0) {
@@ -28,10 +33,10 @@ export function UploadVideoModal({ onOpenChange }: { onOpenChange: (open: boolea
     };
 
     const handleUpload = () => {
-        if (!selectedFile) {
+        if (!selectedFile || !title.trim() || !duration.trim()) {
             toast({
-                title: 'No file selected',
-                description: 'Please select a video file to upload.',
+                title: 'Missing Information',
+                description: 'Please provide a title, duration, and select a video file.',
                 variant: 'destructive',
             });
             return;
@@ -40,26 +45,42 @@ export function UploadVideoModal({ onOpenChange }: { onOpenChange: (open: boolea
         setIsUploading(true);
         // Simulate upload process
         setTimeout(() => {
+            addLecture({
+                id: `lecture-${Date.now()}`,
+                title: title,
+                duration: duration,
+                xp: Math.floor(Math.random() * 50) + 80, // 80-130 XP
+                progress: 0,
+                status: 'Not Started',
+            });
             setIsUploading(false);
             onOpenChange(false);
             toast({
                 title: 'Upload Successful',
-                description: `${selectedFile.name} has been uploaded.`,
+                description: `${selectedFile.name} has been uploaded and is now available to students.`,
             });
         }, 1500);
     };
 
     return (
         <Dialog open onOpenChange={onOpenChange}>
-            <DialogContent className="sm:max-w-[425px]">
+            <DialogContent className="sm:max-w-md">
                 <DialogHeader>
-                    <DialogTitle>Upload Video</DialogTitle>
+                    <DialogTitle>Upload Video Lecture</DialogTitle>
                     <DialogDescription>
-                        Select a video file from your computer to upload.
+                        Fill in the details and select a video file to upload.
                     </DialogDescription>
                 </DialogHeader>
                 <div className="grid gap-4 py-4">
-                    <div className="grid w-full max-w-sm items-center gap-1.5">
+                    <div className="space-y-2">
+                        <Label htmlFor="video-title">Lecture Title</Label>
+                        <Input id="video-title" placeholder="e.g., Introduction to Photosynthesis" value={title} onChange={e => setTitle(e.target.value)} />
+                    </div>
+                     <div className="space-y-2">
+                        <Label htmlFor="video-duration">Duration</Label>
+                        <Input id="video-duration" placeholder="e.g., 12:45" value={duration} onChange={e => setDuration(e.target.value)} />
+                    </div>
+                    <div className="space-y-2">
                         <Label htmlFor="video-file">Video File</Label>
                         <Input id="video-file" type="file" accept="video/*" onChange={handleFileChange} />
                     </div>
@@ -67,9 +88,9 @@ export function UploadVideoModal({ onOpenChange }: { onOpenChange: (open: boolea
                 </div>
                 <DialogFooter>
                     <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-                    <Button onClick={handleUpload} disabled={isUploading || !selectedFile}>
+                    <Button onClick={handleUpload} disabled={isUploading || !selectedFile || !title.trim() || !duration.trim()}>
                         {isUploading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                        Upload
+                        Upload Lecture
                     </Button>
                 </DialogFooter>
             </DialogContent>

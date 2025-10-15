@@ -3,7 +3,8 @@
 
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
-import { quizzes, Quiz } from '@/lib/quiz-data';
+import { Quiz } from '@/lib/quiz-data';
+import { useQuizStore } from '@/hooks/use-quiz-store';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -14,13 +15,15 @@ import Link from 'next/link';
 
 export default function QuizPage() {
   const params = useParams();
+  const { quizzes } = useQuizStore();
   const quizId = params.quizId as string;
+  
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<{[key: number]: string}>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [score, setScore] = useState(0);
-  const [timeLeft, setTimeLeft] = useState(90);
+  const [timeLeft, setTimeLeft] = useState(0);
 
   useEffect(() => {
     const foundQuiz = quizzes.find(q => q.id === quizId);
@@ -28,15 +31,10 @@ export default function QuizPage() {
       setQuiz(foundQuiz);
       setTimeLeft(foundQuiz.timeLimit);
     }
-  }, [quizId]);
+  }, [quizId, quizzes]);
 
   useEffect(() => {
-    if (!quiz || isSubmitted) return;
-
-    if (timeLeft === 0) {
-      handleSubmit();
-      return;
-    }
+    if (!quiz || isSubmitted || timeLeft === 0) return;
 
     const timer = setInterval(() => {
       setTimeLeft(prev => prev - 1);
@@ -44,6 +42,13 @@ export default function QuizPage() {
 
     return () => clearInterval(timer);
   }, [quiz, timeLeft, isSubmitted]);
+
+  useEffect(() => {
+    if (timeLeft === 0 && !isSubmitted) {
+      handleSubmit();
+    }
+  }, [timeLeft, isSubmitted]);
+
 
   const handleNext = () => {
     if (quiz && currentQuestionIndex < quiz.questions.length - 1) {
@@ -68,7 +73,7 @@ export default function QuizPage() {
   }
 
   if (!quiz) {
-    return <div>Quiz not found.</div>;
+    return <div>Quiz not found. You may need to add it first.</div>;
   }
 
   const currentQuestion = quiz.questions[currentQuestionIndex];
@@ -109,7 +114,7 @@ export default function QuizPage() {
                     </div>
 
                     <Button asChild>
-                      <Link href="/dashboard">Back to Dashboard</Link>
+                      <Link href="/dashboard/quizzes">Back to Quizzes</Link>
                     </Button>
                 </CardContent>
             </Card>
