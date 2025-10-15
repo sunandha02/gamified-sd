@@ -17,10 +17,12 @@ export default function Sidebar() {
   const { role } = useUserStore();
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (!isSidebarOpen && window.innerWidth < 768) {
-      e.preventDefault();
+    // If sidebar is collapsed on desktop, expand it.
+    if (!isSidebarOpen && window.innerWidth >= 768) {
       toggleSidebar();
-    } else if (isSidebarOpen && window.innerWidth < 768) {
+    }
+    // On mobile, always toggle sidebar on click to close it after navigation.
+    else if (isSidebarOpen && window.innerWidth < 768) {
       toggleSidebar();
     }
   };
