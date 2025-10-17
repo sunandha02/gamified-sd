@@ -1,3 +1,4 @@
+
 import AnimatedBackground from '@/components/animated-background';
 import Sidebar from '@/components/sidebar';
 import PageHeader from '@/components/page-header';
@@ -8,7 +9,7 @@ function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div>
+    <div className="relative min-h-screen w-full">
       <AnimatedBackground />
       <div className="flex">
         <Sidebar />
