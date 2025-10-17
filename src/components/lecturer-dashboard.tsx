@@ -18,7 +18,7 @@ const sections = [
     { id: 'video', title: 'Videos', description: 'Manage your video lectures.', href: '/dashboard/video-lectures', showUpload: true },
     { id: 'quiz', title: 'Quizzes', description: 'Create and manage quizzes.', href: '/dashboard/quizzes', showUpload: true },
     { id: 'material', title: 'Materials', description: 'Upload and organize course materials.', href: '/library', showUpload: true },
-    { id: 'challenge', title: 'Daily Challenges', description: 'Set up daily challenges for students.', href: '/dashboard/challenges/submissions', showUpload: true },
+    { id: 'challenge', title: 'Daily Challenges', description: 'Set up daily challenges and view submissions.', href: '/dashboard/challenges/submissions', showUpload: true },
     { id: 'leaderboard', title: 'Leaderboard', description: 'View student rankings.', href: '/dashboard/leaderboard', showUpload: false },
 ];
 
