@@ -10,14 +10,15 @@ import { UploadVideoModal } from './upload-video-modal';
 import { UploadQuizModal } from './upload-quiz-modal';
 import { UploadMaterialModal } from './upload-material-modal';
 import { UploadChallengeModal } from './upload-challenge-modal';
+import Link from 'next/link';
 
 type ModalType = 'video' | 'quiz' | 'material' | 'challenge' | null;
 
 const sections = [
-    { id: 'video', title: 'Videos', description: 'Manage your video lectures.' },
-    { id: 'quiz', title: 'Quizzes', description: 'Create and manage quizzes.' },
-    { id: 'material', title: 'Materials', description: 'Upload and organize course materials.' },
-    { id: 'challenge', title: 'Daily Challenges', description: 'Set up daily challenges for students.' },
+    { id: 'video', title: 'Videos', description: 'Manage your video lectures.', href: '/dashboard/video-lectures' },
+    { id: 'quiz', title: 'Quizzes', description: 'Create and manage quizzes.', href: '/dashboard/quizzes' },
+    { id: 'material', title: 'Materials', description: 'Upload and organize course materials.', href: '/library' },
+    { id: 'challenge', title: 'Daily Challenges', description: 'Set up daily challenges for students.', href: '/dashboard/challenges' },
 ];
 
 export default function LecturerDashboard() {
@@ -59,7 +60,9 @@ export default function LecturerDashboard() {
                                     <CardDescription>{section.description}</CardDescription>
                                 </CardHeader>
                                 <CardContent className="flex items-center justify-between">
-                                    <Button variant="outline">Explore</Button>
+                                    <Button variant="outline" asChild>
+                                        <Link href={section.href}>Explore</Link>
+                                    </Button>
                                     <Button onClick={() => setOpenModal(section.id as ModalType)}>
                                         <UploadCloud className="mr-2 h-4 w-4" />
                                         Upload
