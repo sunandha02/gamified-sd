@@ -40,15 +40,16 @@ export default function ForgotPasswordPage() {
                 description: error.message || 'Failed to send password reset email.',
                 variant: 'destructive',
             });
+        } finally {
+            setIsLoading(false);
         }
-        setIsLoading(false);
     };
 
     return (
         <div className="relative min-h-screen w-full bg-gradient-to-br from-sky-100 to-blue-200 flex items-center justify-center p-4">
-            <Card className="w-full max-w-md shadow-2xl bg-white/30 backdrop-blur-lg border-white/20 text-white">
+            <Card className="w-full max-w-md shadow-2xl bg-white/30 backdrop-blur-lg border-white/20 text-foreground">
                 <CardHeader className="text-center">
-                    <CardTitle className="text-3xl font-bold text-foreground">Forgot Password</CardTitle>
+                    <CardTitle className="text-3xl font-bold">Forgot Password</CardTitle>
                     <CardDescription className="text-muted-foreground">
                         {isEmailSent
                             ? "Check your inbox for the reset link."

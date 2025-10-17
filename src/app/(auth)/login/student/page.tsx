@@ -11,6 +11,9 @@ import Link from 'next/link';
 import NatureScene from '@/components/nature-scene';
 import { useRouter } from 'next/navigation';
 import { useUserStore } from '@/hooks/use-user-store';
+import { useAuth } from '@/firebase';
+import { signInWithEmailAndPassword, GoogleAuthProvider, FacebookAuthProvider, signInWithPopup } from 'firebase/auth';
+import { useToast } from '@/hooks/use-toast';
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 48 48" {...props}>
@@ -30,18 +33,53 @@ const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function StudentLoginPage() {
     const router = useRouter();
-    const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const { setRole } = useUserStore();
+    const auth = useAuth();
+    const { toast } = useToast();
+    const [isSocialLoading, setIsSocialLoading] = useState<null | 'google' | 'facebook'>(null);
 
 
-    const handleFormSubmit = async (e: React.FormEvent) => {
+    const handleEmailLogin = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (!email || !password) {
+            toast({ title: 'Login Failed', description: 'Please enter both email and password.', variant: 'destructive' });
+            return;
+        }
         setIsLoading(true);
-        setRole('student');
-        router.push('/dashboard');
+        try {
+            await signInWithEmailAndPassword(auth, email, password);
+            setRole('student');
+            toast({ title: 'Login Successful', description: "Welcome back!" });
+            router.push('/dashboard');
+        } catch (error: any) {
+            toast({
+                title: 'Login Failed',
+                description: error.message || 'An unexpected error occurred.',
+                variant: 'destructive',
+            });
+        }
+        setIsLoading(false);
+    }
+
+    const handleSocialLogin = async (provider: 'google' | 'facebook') => {
+        setIsSocialLoading(provider);
+        const authProvider = provider === 'google' ? new GoogleAuthProvider() : new FacebookAuthProvider();
+        try {
+            await signInWithPopup(auth, authProvider);
+            setRole('student');
+            toast({ title: 'Login Successful', description: `Welcome!` });
+            router.push('/dashboard');
+        } catch (error: any) {
+            toast({
+                title: 'Login Failed',
+                description: error.message || `Could not sign in with ${provider}.`,
+                variant: 'destructive',
+            });
+        }
+        setIsSocialLoading(null);
     }
     
     return (
@@ -62,11 +100,7 @@ export default function StudentLoginPage() {
                         <CardDescription className="text-muted-foreground">Welcome back, future leader!</CardDescription>
                     </CardHeader>
                     <CardContent className="px-8 pb-4">
-                        <form className="space-y-2" onSubmit={handleFormSubmit}>
-                            <div className="space-y-1">
-                                <Label htmlFor="name">Name</Label>
-                                <Input id="name" type="text" placeholder="John Doe" className="bg-white/80" value={name} onChange={(e) => setName(e.target.value)} />
-                            </div>
+                        <form className="space-y-2" onSubmit={handleEmailLogin}>
                             <div className="space-y-1">
                                 <Label htmlFor="email">Email</Label>
                                 <Input id="email" type="email" placeholder="student@example.com" className="bg-white/80" value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -83,7 +117,7 @@ export default function StudentLoginPage() {
                                 </Link>
                             </div>
                             <Button type="submit" className="w-full !mt-3" size="lg" disabled={isLoading}>
-                                {isLoading ? <Loader2 className="animate-spin" /> : 'Submit'}
+                                {isLoading ? <Loader2 className="animate-spin" /> : 'Login with Email'}
                             </Button>
                         </form>
 
@@ -94,6 +128,24 @@ export default function StudentLoginPage() {
                               Sign Up
                             </Link>
                           </p>
+                        </div>
+
+                         <div className="relative my-2">
+                            <div className="absolute inset-0 flex items-center">
+                                <span className="w-full border-t border-muted-foreground/50" />
+                            </div>
+                            <div className="relative flex justify-center text-xs uppercase">
+                                <span className="bg-background px-2 text-muted-foreground">Or continue with</span>
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-3">
+                            <Button variant="outline" className="bg-white/80" onClick={() => handleSocialLogin('google')} disabled={isSocialLoading !== null}>
+                                {isSocialLoading === 'google' ? <Loader2 className="animate-spin mr-2" /> : <GoogleIcon className="mr-2" />} Google
+                            </Button>
+                            <Button variant="outline" className="bg-white/80" onClick={() => handleSocialLogin('facebook')} disabled={isSocialLoading !== null}>
+                                {isSocialLoading === 'facebook' ? <Loader2 className="animate-spin mr-2" /> : <FacebookIcon className="mr-2 text-blue-600" />} Facebook
+                            </Button>
                         </div>
 
                         <div className="mt-2 text-center">
