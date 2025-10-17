@@ -32,32 +32,13 @@ export default function Sidebar() {
     }
   };
   
-  const commonMenuItems = [
+  const menuItems = [
     { href: '/', label: 'Home', icon: Home },
-    { href: '/help', label: 'Help', icon: HelpCircle },
-  ];
-
-  const studentMenuItems = [
     { href: '/dashboard/connections', label: 'Connections', icon: Users },
     { href: '/dashboard/leaderboard', label: 'Leaderboard', icon: Trophy },
     { href: '/dashboard/reviews', label: 'Reviews', icon: MessageSquare },
+    { href: '/help', label: 'Help', icon: HelpCircle },
   ];
-  
-  const lecturerMenuItems = [
-    { href: '#', label: 'Students', icon: Users },
-    { href: '/dashboard/reviews', label: 'Reviews', icon: MessageSquare },
-  ];
-
-  const getMenuItems = () => {
-    // Show lecturer menu if role is lecturer
-    if (role === 'lecturer' && (pathname.startsWith('/dashboard') || pathname.startsWith('/library') || pathname.startsWith('/materials') || pathname.startsWith('/help'))) {
-      return [...lecturerMenuItems, ...commonMenuItems];
-    }
-    // Always show the full student menu for consistency, as requested
-    return [...studentMenuItems, ...commonMenuItems];
-  }
-
-  const menuItems = getMenuItems();
 
   return (
     <>
