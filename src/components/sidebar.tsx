@@ -12,18 +12,23 @@ import { usePathname } from 'next/navigation';
 import { useUserStore } from '@/hooks/use-user-store';
 
 export default function Sidebar() {
-  const { isSidebarOpen, toggleSidebar } = useSidebar();
+  const { isSidebarOpen, setSidebarOpen, toggleSidebar } = useSidebar();
   const pathname = usePathname();
   const { role } = useUserStore();
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    // If sidebar is collapsed on desktop, expand it.
-    if (!isSidebarOpen && window.innerWidth >= 768) {
-      // Don't prevent default, just expand
+    // On mobile, always close the sidebar after navigation.
+    if (window.innerWidth < 768) {
+      if (isSidebarOpen) {
+        toggleSidebar();
+      }
+      return;
     }
-    // On mobile, always toggle sidebar on click to close it after navigation.
-    if (isSidebarOpen && window.innerWidth < 768) {
-      toggleSidebar();
+
+    // On desktop, if the sidebar is collapsed, expand it.
+    // We don't prevent navigation, just expand the bar.
+    if (!isSidebarOpen) {
+        setSidebarOpen(true);
     }
   };
   
