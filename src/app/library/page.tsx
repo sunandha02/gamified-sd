@@ -87,8 +87,7 @@ export default function LibraryPage() {
       {filteredResources.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredResources.map((resource, index) => {
-            const imageId = `lib${resource.id.charCodeAt(resource.id.length - 1) % 8 + 1}`;
-            const resourceImage = PlaceHolderImages.find(p => p.id.startsWith('lib'));
+            const resourceImage = PlaceHolderImages.find(p => p.id === resource.id);
             const isRead = typeof window !== 'undefined' ? localStorage.getItem(`resource_${resource.id}_read`) === 'true' : false;
             
             return (
