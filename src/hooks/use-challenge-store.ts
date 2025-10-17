@@ -10,10 +10,18 @@ type Challenge = {
   xp: number;
 };
 
+type Submission = {
+  challengeId: string;
+  studentName: string;
+  answer: string;
+  submittedAt: Date;
+}
+
 interface ChallengeState {
   challenges: Challenge[];
+  submissions: Submission[];
   addChallenge: (question: string) => void;
-  submitAnswer: (challengeId: string, answer: string) => void;
+  submitAnswer: (challengeId: string, answer: string, studentName: string) => void;
 }
 
 export const useChallengeStore = create<ChallengeState>()(
@@ -26,6 +34,7 @@ export const useChallengeStore = create<ChallengeState>()(
           xp: 50,
         },
       ],
+      submissions: [],
       addChallenge: (question) => {
         const newChallenge: Challenge = {
           id: `challenge-${get().challenges.length + 1}`,
@@ -36,14 +45,49 @@ export const useChallengeStore = create<ChallengeState>()(
           challenges: [...state.challenges, newChallenge],
         }));
       },
-      submitAnswer: (challengeId, answer) => {
-        // In a real app, you would handle the answer submission logic here.
-        // For now, this is just a placeholder.
-        console.log(`Answer for challenge ${challengeId}: ${answer}`);
+      submitAnswer: (challengeId, answer, studentName) => {
+        const newSubmission: Submission = {
+          challengeId,
+          studentName,
+          answer,
+          submittedAt: new Date(),
+        };
+        set(state => ({
+          submissions: [newSubmission, ...state.submissions]
+        }));
+        console.log(`Answer for challenge ${challengeId} from ${studentName}: ${answer}`);
       },
     }),
     {
       name: 'challenge-storage', // unique name for localStorage
+      storage: {
+        getItem: (name) => {
+          const str = localStorage.getItem(name);
+          if (!str) return null;
+          const { state } = JSON.parse(str);
+          return {
+            ...state,
+            submissions: state.submissions.map((s: any) => ({
+              ...s,
+              submittedAt: new Date(s.submittedAt),
+            })),
+          };
+        },
+        setItem: (name, newValue: any) => {
+          const str = JSON.stringify({
+            ...newValue,
+            state: {
+              ...newValue.state,
+              submissions: newValue.state.submissions.map((s: any) => ({
+                ...s,
+                submittedAt: s.submittedAt.toISOString(),
+              })),
+            },
+          });
+          localStorage.setItem(name, str);
+        },
+        removeItem: (name) => localStorage.removeItem(name),
+      }
     }
   )
 );

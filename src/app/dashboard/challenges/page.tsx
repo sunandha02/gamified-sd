@@ -11,6 +11,7 @@ import Link from 'next/link';
 import { useChallengeStore } from '@/hooks/use-challenge-store';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useUserStore } from '@/hooks/use-user-store';
 
 const ChallengeItem = ({ challenge }: { challenge: { id: string, question: string, xp: number } }) => {
     const [answer, setAnswer] = useState('');
@@ -18,6 +19,7 @@ const ChallengeItem = ({ challenge }: { challenge: { id: string, question: strin
     const [isSubmitting, setIsSubmitting] = useState(false);
     const { toast } = useToast();
     const { submitAnswer } = useChallengeStore();
+    const { user } = useUserStore();
 
     const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         if (event.target.files && event.target.files.length > 0) {
@@ -39,7 +41,8 @@ const ChallengeItem = ({ challenge }: { challenge: { id: string, question: strin
         setIsSubmitting(true);
         setTimeout(() => {
             const submissionDetails = `Answer: ${answer}` + (selectedFile ? ` | File: ${selectedFile.name}` : '');
-            submitAnswer(challenge.id, submissionDetails);
+            const studentName = user?.displayName || user?.email || 'Anonymous Student';
+            submitAnswer(challenge.id, submissionDetails, studentName);
             setIsSubmitting(false);
             toast({
                 title: 'Challenge Submitted!',
@@ -105,6 +108,35 @@ const ChallengeItem = ({ challenge }: { challenge: { id: string, question: strin
 
 export default function ChallengesPage() {
     const { challenges } = useChallengeStore();
+    const { role } = useUserStore();
+
+    if(role === 'lecturer'){
+        return (
+             <div className="container mx-auto p-4 md:p-8">
+                 <Card className="bg-white/30 backdrop-blur-lg border-white/20 shadow-lg text-center p-8">
+                    <CardHeader>
+                        <CardTitle>View Submissions</CardTitle>
+                        <CardDescription>Click the button below to see all student submissions for daily challenges.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                         <Button asChild>
+                            <Link href="/dashboard/challenges/submissions">
+                                View Submissions
+                            </Link>
+                        </Button>
+                    </CardContent>
+                </Card>
+                <div className="mt-8 text-center">
+                    <Button asChild variant="outline">
+                        <Link href="/dashboard">
+                            <ArrowLeft className="mr-2 h-4 w-4" />
+                            Back to Dashboard
+                        </Link>
+                    </Button>
+                </div>
+            </div>
+        )
+    }
 
     return (
         <div className="container mx-auto p-4 md:p-8">

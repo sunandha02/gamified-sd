@@ -18,7 +18,7 @@ const sections = [
     { id: 'video', title: 'Videos', description: 'Manage your video lectures.', href: '/dashboard/video-lectures' },
     { id: 'quiz', title: 'Quizzes', description: 'Create and manage quizzes.', href: '/dashboard/quizzes' },
     { id: 'material', title: 'Materials', description: 'Upload and organize course materials.', href: '/library' },
-    { id: 'challenge', title: 'Daily Challenges', description: 'Set up daily challenges for students.', href: '/dashboard/challenges' },
+    { id: 'challenge', title: 'Daily Challenges', description: 'Set up daily challenges for students.', href: '/dashboard/challenges/submissions' },
 ];
 
 export default function LecturerDashboard() {
