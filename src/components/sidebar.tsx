@@ -77,13 +77,13 @@ export default function Sidebar() {
     <>
       <aside
         className={cn(
-          'fixed md:relative z-50 h-full bg-card text-card-foreground border-r transition-transform duration-300 ease-in-out flex flex-col',
+          'fixed md:relative z-50 h-full bg-card text-card-foreground border-r transition-all duration-300 ease-in-out flex flex-col',
           isSidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0',
           isSidebarOpen ? 'w-64' : 'w-20'
         )}
       >
-        <div className="flex items-center justify-between p-4 border-b">
-          <Link href="/" className={cn('flex items-center gap-2 transition-opacity', !isSidebarOpen && 'opacity-0')}>
+        <div className={cn("flex items-center p-4 border-b", isSidebarOpen ? "justify-between" : "justify-center")}>
+          <Link href="/" className={cn('flex items-center gap-2', !isSidebarOpen && 'hidden')}>
             <GamifiedIcon />
             <span className="font-bold text-lg">GameX</span>
           </Link>
