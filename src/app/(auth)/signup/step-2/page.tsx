@@ -43,7 +43,7 @@ export default function SignupStepTwoPage() {
     <div className="flex items-center justify-center min-h-screen p-4 relative overflow-hidden">
       <Card className="w-full max-w-md shadow-2xl bg-white/10 backdrop-blur-lg border-white/20 text-white">
         <CardHeader className="text-center">
-          <CardTitle className="text-3xl font-headline text-foreground">Account Details (Step 2/3)</CardTitle>
+          <CardTitle className="text-3xl font-headline text-foreground">Account Details</CardTitle>
           <CardDescription className='text-muted-foreground'>
             Tell us a bit more about yourself.
           </CardDescription>
@@ -78,7 +78,7 @@ export default function SignupStepTwoPage() {
               </div>
               
               <div className="flex gap-4">
-                <Button type="button" variant="outline" onClick={() => router.back()} className="w-full">
+                <Button type="button" variant="secondary" onClick={() => router.back()} className="w-full">
                   <ArrowLeft className="mr-2 h-4 w-4" />
                   Back
                 </Button>
