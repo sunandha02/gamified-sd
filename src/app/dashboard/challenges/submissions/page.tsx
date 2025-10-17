@@ -24,7 +24,7 @@ import {
 } from '@/components/ui/table';
 import { useChallengeStore } from '@/hooks/use-challenge-store';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, User, Users } from 'lucide-react';
+import { ArrowLeft, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { formatDistanceToNow } from 'date-fns';
