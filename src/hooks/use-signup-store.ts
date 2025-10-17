@@ -2,6 +2,7 @@
 'use client';
 
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 
 interface SignupFormData {
   firstName: string;
@@ -34,11 +35,16 @@ const initialState: SignupFormData = {
 };
 
 export const useSignupStore = create<SignupState>()(
+  persist(
     (set) => ({
       formData: initialState,
       setData: (data) => set((state) => ({
         formData: { ...state.formData, ...data }
       })),
       reset: () => set({ formData: initialState }),
-    })
+    }),
+    {
+      name: 'signup-storage-v2', // New key to clear old storage
+    }
+  )
 );
