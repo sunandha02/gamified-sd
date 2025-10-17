@@ -10,7 +10,7 @@ import { ArrowLeft, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import NatureScene from '@/components/nature-scene';
 import { useRouter } from 'next/navigation';
-import { useToast } from '@/hooks/use-toast';
+import { useUserStore } from '@/hooks/use-user-store';
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 48 48" {...props}>
@@ -30,31 +30,20 @@ const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function StudentLoginPage() {
     const router = useRouter();
-    const { toast } = useToast();
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [isLoading, setIsLoading] = useState(false);
-    const [isSocialLoading, setIsSocialLoading] = useState<null | 'google' | 'facebook'>(null);
+    const { setRole } = useUserStore();
+
 
     const handleFormSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setIsLoading(true);
-        // Authentication process is disabled as requested.
-        // You can re-enable this when the issue is resolved.
-        toast({ title: 'Submit Clicked', description: 'Form submitted (authentication disabled).', variant: 'default' });
-        console.log({ name, email, password });
-        // router.push('/dashboard');
-        setIsLoading(false);
+        setRole('student');
+        router.push('/dashboard');
     }
     
-    const handleSocialLogin = async (provider: 'google' | 'facebook') => {
-        setIsSocialLoading(provider);
-        toast({ title: 'Social Login Clicked', description: `Continue with ${provider} (authentication disabled).` });
-        // Authentication logic removed
-        setIsSocialLoading(null);
-    }
-
     return (
         <div className="relative min-h-screen w-full bg-gradient-to-br from-sky-100 to-blue-200 flex items-center justify-center p-4 overflow-hidden">
             <div className="absolute inset-0 -z-10">
@@ -105,24 +94,6 @@ export default function StudentLoginPage() {
                               Sign Up
                             </Link>
                           </p>
-                        </div>
-
-                        <div className="relative my-2">
-                            <div className="absolute inset-0 flex items-center">
-                                <span className="w-full border-t border-muted-foreground/50" />
-                            </div>
-                            <div className="relative flex justify-center text-xs uppercase">
-                                <span className="bg-background px-2 text-muted-foreground">Or continue with</span>
-                            </div>
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-3">
-                            <Button variant="outline" className="bg-white/80" onClick={() => handleSocialLogin('google')} disabled={isSocialLoading !== null}>
-                                {isSocialLoading === 'google' ? <Loader2 className="animate-spin mr-2" /> : <GoogleIcon className="mr-2" />} Google
-                            </Button>
-                            <Button variant="outline" className="bg-white/80" onClick={() => handleSocialLogin('facebook')} disabled={isSocialLoading !== null}>
-                                {isSocialLoading === 'facebook' ? <Loader2 className="animate-spin mr-2" /> : <FacebookIcon className="mr-2 text-blue-600" />} Facebook
-                            </Button>
                         </div>
 
                         <div className="mt-2 text-center">
