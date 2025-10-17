@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { UploadCloud } from 'lucide-react';
+import { UploadCloud, Trophy } from 'lucide-react';
 import DashboardTypingAnimation from './dashboard-typing-animation';
 import { UploadVideoModal } from './upload-video-modal';
 import { UploadQuizModal } from './upload-quiz-modal';
@@ -15,10 +15,11 @@ import Link from 'next/link';
 type ModalType = 'video' | 'quiz' | 'material' | 'challenge' | null;
 
 const sections = [
-    { id: 'video', title: 'Videos', description: 'Manage your video lectures.', href: '/dashboard/video-lectures' },
-    { id: 'quiz', title: 'Quizzes', description: 'Create and manage quizzes.', href: '/dashboard/quizzes' },
-    { id: 'material', title: 'Materials', description: 'Upload and organize course materials.', href: '/library' },
-    { id: 'challenge', title: 'Daily Challenges', description: 'Set up daily challenges for students.', href: '/dashboard/challenges/submissions' },
+    { id: 'video', title: 'Videos', description: 'Manage your video lectures.', href: '/dashboard/video-lectures', showUpload: true },
+    { id: 'quiz', title: 'Quizzes', description: 'Create and manage quizzes.', href: '/dashboard/quizzes', showUpload: true },
+    { id: 'material', title: 'Materials', description: 'Upload and organize course materials.', href: '/library', showUpload: true },
+    { id: 'challenge', title: 'Daily Challenges', description: 'Set up daily challenges for students.', href: '/dashboard/challenges/submissions', showUpload: true },
+    { id: 'leaderboard', title: 'Leaderboard', description: 'View student rankings.', href: '/dashboard/leaderboard', showUpload: false },
 ];
 
 export default function LecturerDashboard() {
@@ -63,10 +64,12 @@ export default function LecturerDashboard() {
                                     <Button variant="outline" asChild>
                                         <Link href={section.href}>Explore</Link>
                                     </Button>
-                                    <Button onClick={() => setOpenModal(section.id as ModalType)}>
-                                        <UploadCloud className="mr-2 h-4 w-4" />
-                                        Upload
-                                    </Button>
+                                    {section.showUpload && (
+                                        <Button onClick={() => setOpenModal(section.id as ModalType)}>
+                                            <UploadCloud className="mr-2 h-4 w-4" />
+                                            Upload
+                                        </Button>
+                                    )}
                                 </CardContent>
                             </Card>
                         ))}
