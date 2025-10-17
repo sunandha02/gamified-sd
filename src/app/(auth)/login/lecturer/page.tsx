@@ -12,6 +12,8 @@ import NatureScene from '@/components/nature-scene';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { useUserStore } from '@/hooks/use-user-store';
+import { useAuth } from '@/firebase';
+import { signInWithEmailAndPassword, GoogleAuthProvider, FacebookAuthProvider, signInWithPopup } from 'firebase/auth';
 
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -32,33 +34,54 @@ const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function LecturerLoginPage() {
     const router = useRouter();
+    const auth = useAuth();
     const { toast } = useToast();
-    const { setName, setRole } = useUserStore();
-    const [userName, setUserNameState] = useState('');
+    const { setRole } = useUserStore();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [isLoading, setIsLoading] = useState(false);
+    const [isSocialLoading, setIsSocialLoading] = useState<null | 'google' | 'facebook'>(null);
 
-    const handleLogin = async (e: React.FormEvent) => {
+    const handleEmailLogin = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (!email || !password) {
+            toast({ title: 'Login Failed', description: 'Please enter both email and password.', variant: 'destructive' });
+            return;
+        }
         setIsLoading(true);
-        // Simulate API call
-        setTimeout(() => {
-            if (userName && email && password) {
-                setName(userName);
-                setRole('lecturer');
-                toast({ title: 'Login Successful', description: "Welcome back!" });
-                router.push('/dashboard');
-            } else {
-                toast({
-                    title: 'Login Failed',
-                    description: 'Please fill in all fields and try again.',
-                    variant: 'destructive',
-                });
-            }
-            setIsLoading(false);
-        }, 1000);
+        try {
+            await signInWithEmailAndPassword(auth, email, password);
+            setRole('lecturer');
+            toast({ title: 'Login Successful', description: "Welcome back!" });
+            router.push('/dashboard');
+        } catch (error: any) {
+            toast({
+                title: 'Login Failed',
+                description: error.message || 'An unexpected error occurred.',
+                variant: 'destructive',
+            });
+        }
+        setIsLoading(false);
     }
+    
+    const handleSocialLogin = async (provider: 'google' | 'facebook') => {
+        setIsSocialLoading(provider);
+        const authProvider = provider === 'google' ? new GoogleAuthProvider() : new FacebookAuthProvider();
+        try {
+            await signInWithPopup(auth, authProvider);
+            setRole('lecturer');
+            toast({ title: 'Login Successful', description: `Welcome!` });
+            router.push('/dashboard');
+        } catch (error: any) {
+            toast({
+                title: 'Login Failed',
+                description: error.message || `Could not sign in with ${provider}.`,
+                variant: 'destructive',
+            });
+        }
+        setIsSocialLoading(null);
+    }
+
 
     return (
         <div className="relative min-h-screen w-full bg-gradient-to-br from-sky-100 to-blue-200 flex items-center justify-center p-4 overflow-hidden">
@@ -78,11 +101,7 @@ export default function LecturerLoginPage() {
                         <CardDescription className="text-muted-foreground">Welcome! Manage your courses and students.</CardDescription>
                     </CardHeader>
                     <CardContent className="px-8 pb-4">
-                        <form className="space-y-2" onSubmit={handleLogin}>
-                            <div className="space-y-1">
-                                <Label htmlFor="name">Name</Label>
-                                <Input id="name" type="text" placeholder="John Doe" className="bg-white/80" value={userName} onChange={(e) => setUserNameState(e.target.value)} />
-                            </div>
+                        <form className="space-y-2" onSubmit={handleEmailLogin}>
                             <div className="space-y-1">
                                 <Label htmlFor="email">Email</Label>
                                 <Input id="email" type="email" placeholder="lecturer@example.com" className="bg-white/80" value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -91,8 +110,15 @@ export default function LecturerLoginPage() {
                                 <Label htmlFor="password">Password</Label>
                                 <Input id="password" type="password" placeholder="••••••••" className="bg-white/80" value={password} onChange={(e) => setPassword(e.target.value)} />
                             </div>
+                             <div className="text-right text-sm">
+                                <Link href="/forgot-password" passHref>
+                                    <span className="font-semibold text-primary hover:underline cursor-pointer">
+                                        Forgot Password?
+                                    </span>
+                                </Link>
+                            </div>
                             <Button type="submit" className="w-full !mt-3" size="lg" disabled={isLoading}>
-                                {isLoading ? <Loader2 className="animate-spin" /> : 'Login'}
+                                {isLoading ? <Loader2 className="animate-spin" /> : 'Login with Email'}
                             </Button>
                         </form>
 
@@ -114,15 +140,12 @@ export default function LecturerLoginPage() {
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-3 gap-3">
-                            <Button variant="outline" className="bg-white/80">
-                                <GoogleIcon className="mr-2" /> Google
+                        <div className="grid grid-cols-2 gap-3">
+                            <Button variant="outline" className="bg-white/80" onClick={() => handleSocialLogin('google')} disabled={isSocialLoading !== null}>
+                                {isSocialLoading === 'google' ? <Loader2 className="animate-spin mr-2" /> : <GoogleIcon className="mr-2" />} Google
                             </Button>
-                            <Button variant="outline" className="bg-white/80">
-                                <FacebookIcon className="mr-2 text-blue-600" /> Facebook
-                            </Button>
-                            <Button variant="outline" className="bg-white/80">
-                                <Mail className="mr-2" /> Email
+                            <Button variant="outline" className="bg-white/80" onClick={() => handleSocialLogin('facebook')} disabled={isSocialLoading !== null}>
+                                {isSocialLoading === 'facebook' ? <Loader2 className="animate-spin mr-2" /> : <FacebookIcon className="mr-2 text-blue-600" />} Facebook
                             </Button>
                         </div>
 
