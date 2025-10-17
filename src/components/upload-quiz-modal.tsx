@@ -16,14 +16,16 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { useState, ChangeEvent } from 'react';
 import { Loader2 } from 'lucide-react';
-import { Switch } from './ui/switch';
 import { RadioGroup, RadioGroupItem } from './ui/radio-group';
 import { useQuizStore } from '@/hooks/use-quiz-store';
 import type { Quiz, Question } from '@/lib/quiz-data';
+import { useNotificationStore } from '@/hooks/use-notification-store';
 
 export function UploadQuizModal({ onOpenChange }: { onOpenChange: (open: boolean) => void }) {
     const { toast } = useToast();
     const { addQuiz } = useQuizStore();
+    const { addNotification } = useNotificationStore();
+
 
     const [isUploading, setIsUploading] = useState(false);
     const [title, setTitle] = useState('');
@@ -74,6 +76,7 @@ export function UploadQuizModal({ onOpenChange }: { onOpenChange: (open: boolean
                 timeLimit: questions.length * 60 // 1 minute per question
             };
             addQuiz(newQuiz);
+            addNotification(`A new quiz has been posted: "${title}"`);
 
             setIsUploading(false);
             onOpenChange(false);

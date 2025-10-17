@@ -18,10 +18,12 @@ import { Loader2 } from 'lucide-react';
 import { useLibraryStore } from '@/hooks/use-library-store';
 import { Textarea } from './ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import { useNotificationStore } from '@/hooks/use-notification-store';
 
 export function UploadMaterialModal({ onOpenChange }: { onOpenChange: (open: boolean) => void }) {
     const { toast } = useToast();
     const { addResource } = useLibraryStore();
+    const { addNotification } = useNotificationStore();
     const [isUploading, setIsUploading] = useState(false);
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const [title, setTitle] = useState('');
@@ -57,6 +59,7 @@ export function UploadMaterialModal({ onOpenChange }: { onOpenChange: (open: boo
                 content: 'This content would come from the uploaded file in a real application.',
                 xp: Math.floor(Math.random() * 15) + 15, // 15-30 XP
             });
+            addNotification(`New library resource added: "${title}"`);
 
             setIsUploading(false);
             onOpenChange(false);

@@ -4,7 +4,7 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
-import { Bell, Award, Star, ChevronDown, LogOut } from 'lucide-react';
+import { Bell, Award, Star, ChevronDown, LogOut, Check } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import {
   DropdownMenu,
@@ -12,12 +12,19 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
   DropdownMenuSeparator,
+  DropdownMenuLabel,
 } from "@/components/ui/dropdown-menu"
 import { useRouter } from 'next/navigation';
 import { useUserStore } from '@/hooks/use-user-store';
 import { useAuth } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
+import { useNotificationStore } from '@/hooks/use-notification-store';
+import { Badge } from './ui/badge';
+import { ScrollArea } from './ui/scroll-area';
+import { cn } from '@/lib/utils';
+import { formatDistanceToNow } from 'date-fns';
+
 
 export default function DashboardHeader() {
   const profileImage = PlaceHolderImages.find(p => p.id === 'game-2');
@@ -25,6 +32,8 @@ export default function DashboardHeader() {
   const auth = useAuth();
   const { toast } = useToast();
   const { user, logout: logoutFromStore } = useUserStore();
+  const { notifications, unreadCount, markAllAsRead } = useNotificationStore();
+
 
   const handleLogout = async () => {
     try {
@@ -60,10 +69,46 @@ export default function DashboardHeader() {
     <header className="sticky top-0 z-40 bg-card border-b">
       <div className="container mx-auto flex items-center justify-end p-2 h-16">
         <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon">
-            <Bell className="h-6 w-6" />
-            <span className="sr-only">Notifications</span>
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="relative">
+                    <Bell className="h-6 w-6" />
+                    {unreadCount > 0 && (
+                        <Badge variant="destructive" className="absolute -top-1 -right-1 h-5 w-5 justify-center p-0">{unreadCount}</Badge>
+                    )}
+                    <span className="sr-only">Notifications</span>
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-80" align="end">
+                <DropdownMenuLabel className="flex justify-between items-center">
+                    Notifications
+                    {unreadCount > 0 && (
+                        <Button variant="ghost" size="sm" onClick={markAllAsRead}>
+                            <Check className="mr-2 h-4 w-4" />
+                            Mark all as read
+                        </Button>
+                    )}
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <ScrollArea className="h-96">
+                    {notifications.length === 0 ? (
+                        <p className="text-center text-sm text-muted-foreground p-4">No new notifications</p>
+                    ) : (
+                        notifications.map(notif => (
+                            <DropdownMenuItem key={notif.id} className={cn("flex items-start gap-3", !notif.read && "bg-accent/50")}>
+                                <div className={cn("h-2 w-2 rounded-full mt-1.5", !notif.read ? "bg-primary" : "bg-transparent")} />
+                                <div className="flex-1">
+                                    <p className="text-sm leading-snug">{notif.message}</p>
+                                    <p className="text-xs text-muted-foreground mt-1">
+                                        {formatDistanceToNow(notif.createdAt, { addSuffix: true })}
+                                    </p>
+                                </div>
+                            </DropdownMenuItem>
+                        ))
+                    )}
+                </ScrollArea>
+            </DropdownMenuContent>
+          </DropdownMenu>
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>

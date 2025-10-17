@@ -16,12 +16,15 @@ import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { useChallengeStore } from '@/hooks/use-challenge-store';
+import { useNotificationStore } from '@/hooks/use-notification-store';
 
 export function UploadChallengeModal({ onOpenChange }: { onOpenChange: (open: boolean) => void }) {
     const { toast } = useToast();
     const [isUploading, setIsUploading] = useState(false);
     const [challengeText, setChallengeText] = useState('');
     const { addChallenge } = useChallengeStore();
+    const { addNotification } = useNotificationStore();
+
 
     const handleUpload = () => {
         if (!challengeText.trim()) {
@@ -37,6 +40,7 @@ export function UploadChallengeModal({ onOpenChange }: { onOpenChange: (open: bo
         // Simulate upload process
         setTimeout(() => {
             addChallenge(challengeText);
+            addNotification(`A new daily challenge has been posted: "${challengeText.substring(0, 30)}..."`);
             setIsUploading(false);
             onOpenChange(false);
             toast({

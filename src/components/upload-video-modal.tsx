@@ -12,15 +12,16 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { useLectureStore } from '@/hooks/use-lecture-store';
+import { useNotificationStore } from '@/hooks/use-notification-store';
 
 export function UploadVideoModal({ onOpenChange }: { onOpenChange: (open: boolean) => void }) {
     const { toast } = useToast();
     const { addLecture } = useLectureStore();
+    const { addNotification } = useNotificationStore();
     const [isUploading, setIsUploading] = useState(false);
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const [title, setTitle] = useState('');
@@ -53,6 +54,7 @@ export function UploadVideoModal({ onOpenChange }: { onOpenChange: (open: boolea
                 progress: 0,
                 status: 'Not Started',
             });
+            addNotification(`A new lecture has been uploaded: "${title}"`);
             setIsUploading(false);
             onOpenChange(false);
             toast({
