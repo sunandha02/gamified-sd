@@ -12,7 +12,7 @@ import NatureScene from '@/components/nature-scene';
 import { useRouter } from 'next/navigation';
 import { useUserStore } from '@/hooks/use-user-store';
 import { useAuth } from '@/firebase';
-import { signInWithEmailAndPassword, GoogleAuthProvider, FacebookAuthProvider, signInWithPopup } from 'firebase/auth';
+import { GoogleAuthProvider, FacebookAuthProvider, signInWithPopup } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -49,18 +49,10 @@ export default function StudentLoginPage() {
             return;
         }
         setIsLoading(true);
-        try {
-            await signInWithEmailAndPassword(auth, email, password);
-            setRole('student');
-            toast({ title: 'Login Successful', description: "Welcome back!" });
-            router.push('/dashboard');
-        } catch (error: any) {
-            toast({
-                title: 'Login Failed',
-                description: error.message || 'An unexpected error occurred.',
-                variant: 'destructive',
-            });
-        }
+        // Bypassing Firebase auth for now, as requested.
+        setRole('student');
+        toast({ title: 'Login Successful', description: "Welcome back!" });
+        router.push('/dashboard');
         setIsLoading(false);
     }
 
