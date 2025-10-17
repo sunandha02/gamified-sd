@@ -1,6 +1,6 @@
 
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import SplashScreen from '@/components/splash-screen';
 import { cn } from '@/lib/utils';
 import AppHeader from '@/components/app-header';
@@ -19,13 +19,13 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
-  useState(() => {
+  useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
     }, 1000);
 
     return () => clearTimeout(timer);
-  });
+  }, []);
 
   const handleProtectedClick = (e: React.MouseEvent) => {
     e.preventDefault();
