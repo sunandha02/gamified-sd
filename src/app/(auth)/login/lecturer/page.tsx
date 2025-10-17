@@ -25,8 +25,9 @@ export default function LecturerLoginPage() {
     const handleLogin = (e: React.FormEvent) => {
         e.preventDefault();
         setIsLoading(true);
+        // This is a mock login. In a real app, you'd authenticate here.
+        // For now, we'll just set the role and redirect.
         setRole('lecturer');
-        // Redirect to dashboard without authentication
         router.push('/dashboard');
     }
     
