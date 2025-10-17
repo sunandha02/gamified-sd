@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { UploadCloud, Trophy } from 'lucide-react';
+import { UploadCloud, Trophy, Eye } from 'lucide-react';
 import DashboardTypingAnimation from './dashboard-typing-animation';
 import { UploadVideoModal } from './upload-video-modal';
 import { UploadQuizModal } from './upload-quiz-modal';
@@ -15,11 +15,11 @@ import Link from 'next/link';
 type ModalType = 'video' | 'quiz' | 'material' | 'challenge' | null;
 
 const sections = [
-    { id: 'video', title: 'Videos', description: 'Manage your video lectures.', href: '/dashboard/video-lectures', showUpload: true },
-    { id: 'quiz', title: 'Quizzes', description: 'Create and manage quizzes.', href: '/dashboard/quizzes', showUpload: true },
-    { id: 'material', title: 'Materials', description: 'Upload and organize course materials.', href: '/library', showUpload: true },
-    { id: 'challenge', title: 'Daily Challenges', description: 'Set up daily challenges and view submissions.', href: '/dashboard/challenges/submissions', showUpload: true },
-    { id: 'leaderboard', title: 'Leaderboard', description: 'View student rankings.', href: '/dashboard/leaderboard', showUpload: false },
+    { id: 'video', title: 'Videos & Doubts', description: 'Manage lectures and view student doubts.', href: '/dashboard/video-lectures', showUpload: true, showView: true },
+    { id: 'quiz', title: 'Quizzes', description: 'Create and manage quizzes.', href: '/dashboard/quizzes', showUpload: true, showView: false },
+    { id: 'material', title: 'Materials', description: 'Upload and organize course materials.', href: '/library', showUpload: true, showView: false },
+    { id: 'challenge', title: 'Daily Challenges', description: 'Set challenges and view submissions.', href: '/dashboard/challenges/submissions', showUpload: true, showView: true },
+    { id: 'leaderboard', title: 'Leaderboard', description: 'View student rankings.', href: '/dashboard/leaderboard', showUpload: false, showView: false },
 ];
 
 export default function LecturerDashboard() {
@@ -61,9 +61,18 @@ export default function LecturerDashboard() {
                                     <CardDescription>{section.description}</CardDescription>
                                 </CardHeader>
                                 <CardContent className="flex items-center justify-between">
-                                    <Button variant="outline" asChild>
-                                        <Link href={section.href}>Explore</Link>
-                                    </Button>
+                                    <div className='flex gap-2'>
+                                      {section.showView && (
+                                         <Button variant="outline" asChild>
+                                            <Link href={section.href}><Eye className="mr-2 h-4 w-4" />View</Link>
+                                        </Button>
+                                      )}
+                                      {!section.showView && (
+                                        <Button variant="outline" asChild>
+                                            <Link href={section.href}>Explore</Link>
+                                        </Button>
+                                      )}
+                                    </div>
                                     {section.showUpload && (
                                         <Button onClick={() => setOpenModal(section.id as ModalType)}>
                                             <UploadCloud className="mr-2 h-4 w-4" />
