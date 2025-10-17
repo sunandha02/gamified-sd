@@ -15,16 +15,24 @@ export default function DashboardPage() {
     const router = useRouter();
 
     useEffect(() => {
-        // Sync firebase auth state with zustand store
+        // Sync firebase auth state with zustand store for real users
         if (firebaseUser && !storedUser) {
             setUser(firebaseUser);
         }
         
-        if (!isUserLoading && !firebaseUser) {
+        // For mock lecturer login, role is set but firebaseUser is null.
+        // For real student logins, firebaseUser will exist.
+        // Redirect only if there's no firebaseUser AND the role is not lecturer.
+        if (!isUserLoading && !firebaseUser && role !== 'lecturer') {
             router.push('/login');
         }
-    }, [firebaseUser, isUserLoading, storedUser, setUser, router]);
+    }, [firebaseUser, isUserLoading, storedUser, setUser, router, role]);
 
+    if (role === 'lecturer') {
+        return <LecturerDashboard />;
+    }
+
+    // This part now primarily serves student users with real Firebase auth.
     if (isUserLoading || !firebaseUser) {
         return (
             <div className="flex items-center justify-center h-screen">
@@ -33,9 +41,6 @@ export default function DashboardPage() {
         );
     }
     
-    if (role === 'lecturer') {
-        return <LecturerDashboard />;
-    }
-
+    // Default to student dashboard if role is not lecturer (and user is logged in)
     return <StudentDashboard />;
 }
