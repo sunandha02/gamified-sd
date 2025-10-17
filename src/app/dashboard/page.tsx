@@ -20,10 +20,9 @@ export default function DashboardPage() {
             setUser(firebaseUser);
         }
         
-        // For mock lecturer login, role is set but firebaseUser is null.
-        // For real student logins, firebaseUser will exist.
-        // Redirect only if there's no firebaseUser AND the role is not lecturer.
-        if (!isUserLoading && !firebaseUser && role !== 'lecturer') {
+        // This is the key change: Redirect only if there's no user, AND no role has been set.
+        // This allows our mock student/lecturer logins to proceed.
+        if (!isUserLoading && !firebaseUser && !role) {
             router.push('/login');
         }
     }, [firebaseUser, isUserLoading, storedUser, setUser, router, role]);
@@ -32,15 +31,20 @@ export default function DashboardPage() {
         return <LecturerDashboard />;
     }
 
-    // This part now primarily serves student users with real Firebase auth.
-    if (isUserLoading || !firebaseUser) {
-        return (
-            <div className="flex items-center justify-center h-screen">
-                <Loader2 className="w-8 h-8 animate-spin" />
-            </div>
-        );
+    if (role === 'student') {
+        return <StudentDashboard />;
     }
     
-    // Default to student dashboard if role is not lecturer (and user is logged in)
-    return <StudentDashboard />;
+    // If we have a real firebase user but the role isn't set yet (e.g. after a real signup)
+    // we can default to student, or show a loading/selection screen.
+    if (firebaseUser) {
+        return <StudentDashboard />;
+    }
+
+    // Show a loading spinner while we determine the user's status.
+    return (
+        <div className="flex items-center justify-center h-screen">
+            <Loader2 className="w-8 h-8 animate-spin" />
+        </div>
+    );
 }
