@@ -38,14 +38,9 @@ export default function Sidebar() {
   ];
 
   const studentMenuItems = [
-    { href: '/dashboard/leaderboard', label: 'Leaderboard', icon: Trophy },
-    { href: '/dashboard/challenges', label: 'Challenges', icon: Goal },
-    { href: '/dashboard/quizzes', label: 'Quizzes', icon: Puzzle },
-    { href: '/dashboard/video-lectures', label: 'Lectures', icon: Video },
-    { href: '/library', label: 'Library', icon: BookOpen },
-    { href: '/materials', label: 'Materials', icon: BookOpen },
-    { href: '/dashboard/reviews', label: 'Reviews', icon: MessageSquare },
     { href: '/dashboard/connections', label: 'Connections', icon: Users },
+    { href: '/dashboard/leaderboard', label: 'Leaderboard', icon: Trophy },
+    { href: '/dashboard/reviews', label: 'Reviews', icon: MessageSquare },
   ];
   
   const lecturerMenuItems = [
