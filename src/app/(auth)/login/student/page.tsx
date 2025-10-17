@@ -42,20 +42,6 @@ export default function StudentLoginPage() {
     const [isSocialLoading, setIsSocialLoading] = useState<null | 'google' | 'facebook'>(null);
 
 
-    const handleEmailLogin = async (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!email || !password) {
-            toast({ title: 'Login Failed', description: 'Please enter both email and password.', variant: 'destructive' });
-            return;
-        }
-        setIsLoading(true);
-        // Bypassing Firebase auth for now, as requested.
-        setRole('student');
-        toast({ title: 'Login Successful', description: "Welcome back!" });
-        router.push('/dashboard');
-        setIsLoading(false);
-    }
-
     const handleSocialLogin = async (provider: 'google' | 'facebook') => {
         setIsSocialLoading(provider);
         const authProvider = provider === 'google' ? new GoogleAuthProvider() : new FacebookAuthProvider();
@@ -92,7 +78,7 @@ export default function StudentLoginPage() {
                         <CardDescription className="text-muted-foreground">Welcome back, future leader!</CardDescription>
                     </CardHeader>
                     <CardContent className="px-8 pb-4">
-                        <form className="space-y-2" onSubmit={handleEmailLogin}>
+                        <form className="space-y-2">
                             <div className="space-y-1">
                                 <Label htmlFor="email">Email</Label>
                                 <Input id="email" type="email" placeholder="student@example.com" className="bg-white/80" value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -108,7 +94,7 @@ export default function StudentLoginPage() {
                                     </span>
                                 </Link>
                             </div>
-                            <Button type="submit" className="w-full !mt-3" size="lg" disabled={isLoading}>
+                            <Button type="submit" className="w-full !mt-3" size="lg" disabled={true}>
                                 {isLoading ? <Loader2 className="animate-spin" /> : 'Login with Email'}
                             </Button>
                         </form>
